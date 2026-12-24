@@ -1,0 +1,70 @@
+\section*{Table of notation}
+{\small\renewcommand{\arraystretch}{1.05}\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.18\textwidth}>{\raggedright\arraybackslash}p{0.54\textwidth}>{\raggedright\arraybackslash}p{0.10\textwidth}>{\raggedright\arraybackslash}p{0.12\textwidth}@{}}
+\toprule Symbol & Meaning & Section & Defined \\ \midrule
+\endfirsthead
+\toprule Symbol & Meaning & Section & Defined \\ \midrule
+\endhead
+\bottomrule
+\endfoot
+$A$ & the reference qubit, entangled with the diary & \mbox{\hyperref[sec:model]{\S\ref*{sec:model}}} & \mbox{\hyperref[nt:A]{p.~\pageref*{nt:A}}} \\
+$a$ & index of a seed (diary, lost qubit or erasure) & \mbox{\hyperref[sec:model]{\S\ref*{sec:model}}} & \mbox{\hyperref[nt:a]{p.~\pageref*{nt:a}}} \\
+$\mathcal A$, $K_{\mathcal A}$ & a finite set of seeds and the sum of their copies of $\mathsf P$ & \mbox{\hyperref[sec:limit]{\S\ref*{sec:limit}}} & \mbox{\hyperref[nt:Aset]{p.~\pageref*{nt:Aset}}} \\
+$b_u$, $w_u$ & parameters of a functional $u$ in the exact formula & \mbox{\hyperref[sec:model]{\S\ref*{sec:model}}} & \mbox{\hyperref[nt:b]{p.~\pageref*{nt:b}}} \\
+$B_\kappa(\tau)$ & the union bound for $p_\kappa(\tau)$ & \mbox{\hyperref[sec:model]{\S\ref*{sec:model}}} & \mbox{\hyperref[nt:B]{p.~\pageref*{nt:B}}} \\
+$c(q)$, $\rho_q$, $\rho_L$ & size parameter of the columns $q$ and the limit averages & \mbox{\hyperref[sec:limit]{\S\ref*{sec:limit}}} & \mbox{\hyperref[nt:c]{p.~\pageref*{nt:c}}} \\
+$D$, $d$ & the readout qubits and their number & \mbox{\hyperref[sec:model]{\S\ref*{sec:model}}} & \mbox{\hyperref[nt:D]{p.~\pageref*{nt:D}}} \\
+$E$, $E_j$ & the early radiation held by the decoder & \mbox{\hyperref[sec:model]{\S\ref*{sec:model}}} & \mbox{\hyperref[nt:E]{p.~\pageref*{nt:E}}} \\
+$f(\Lambda)$ & the limit of $\kappa p_\kappa/d$ at strong noise & \mbox{\hyperref[sec:model]{\S\ref*{sec:model}}} & \mbox{\hyperref[nt:f]{p.~\pageref*{nt:f}}} \\
+$G_a$, $G_{ak}$ & Gaussians of the forward spreading of a seed & \mbox{\hyperref[sec:model]{\S\ref*{sec:model}}} & \mbox{\hyperref[nt:G]{p.~\pageref*{nt:G}}} \\
+$H_x$, $H_{x\beta}$ & Gaussians of the backward spreading of a readout qubit & \mbox{\hyperref[sec:model]{\S\ref*{sec:model}}} & \mbox{\hyperref[nt:H]{p.~\pageref*{nt:H}}} \\
+$h_u$, $n_u$ & the chi-square variable of $u$ and the number of sites where $u\ne0$ & \mbox{\hyperref[sec:cons]{\S\ref*{sec:cons}}} & \mbox{\hyperref[nt:h]{p.~\pageref*{nt:h}}} \\
+$I_t$ & the mutual information $I(A;ED)$ at time $t$, in bits & \mbox{\hyperref[sec:model]{\S\ref*{sec:model}}} & \mbox{\hyperref[nt:I]{p.~\pageref*{nt:I}}} \\
+$I_\infty$ & its limit variable & \mbox{\hyperref[sec:model]{\S\ref*{sec:model}}} & \mbox{\hyperref[nt:Iinf]{p.~\pageref*{nt:Iinf}}} \\
+$J_L$, $Z(W)$ & integral and annihilation probability of the erasures & \mbox{\hyperref[sec:model]{\S\ref*{sec:model}}} & \mbox{\hyperref[nt:W]{p.~\pageref*{nt:W}}} \\
+$K$, $\pi_a$ & labels of all seeds and the projection to seed $a$ & \mbox{\hyperref[sec:model]{\S\ref*{sec:model}}} & \mbox{\hyperref[nt:K]{p.~\pageref*{nt:K}}} \\
+$K_k(s)$ & number of rank-one sites with kernel $\{0,k\}$ & \mbox{\hyperref[sec:branch]{\S\ref*{sec:branch}}} & \mbox{\hyperref[nt:Kk]{p.~\pageref*{nt:Kk}}} \\
+$\mathcal L$ & generator of the gate dynamics & \mbox{\hyperref[sec:limit]{\S\ref*{sec:limit}}} & \mbox{\hyperref[nt:Lgen]{p.~\pageref*{nt:Lgen}}} \\
+$\ell$, $T_0$ & offset below the window and the time $\frac53\ln N-\ell$ & \mbox{\hyperref[sec:cons]{\S\ref*{sec:cons}}} & \mbox{\hyperref[nt:ell]{p.~\pageref*{nt:ell}}} \\
+$M$ & number of occupied sites & \mbox{\hyperref[sec:branch]{\S\ref*{sec:branch}}} & \mbox{\hyperref[nt:M]{p.~\pageref*{nt:M}}} \\
+$M_q$, $Y_q$ & average of $\theta_1(\varphi_iq)$ over sites, and $1-M_q$ & \mbox{\hyperref[sec:limit]{\S\ref*{sec:limit}}} & \mbox{\hyperref[nt:MY]{p.~\pageref*{nt:MY}}} \\
+$M_L$ & average of $\theta_2(\varphi_i|_L)$ over sites & \mbox{\hyperref[sec:limit]{\S\ref*{sec:limit}}} & \mbox{\hyperref[nt:ML]{p.~\pageref*{nt:ML}}} \\
+$m_v(t)$ & number of sites with $\varphi_xv\ne0$ & \mbox{\hyperref[sec:branch]{\S\ref*{sec:branch}}} & \mbox{\hyperref[nt:m]{p.~\pageref*{nt:m}}} \\
+$N$ & number of qubits of the system & \mbox{\hyperref[sec:model]{\S\ref*{sec:model}}} & \mbox{\hyperref[nt:N]{p.~\pageref*{nt:N}}} \\
+$n(W)$, $z(W)$ & probabilities that one, or both, diary columns are annihilated & \mbox{\hyperref[sec:model]{\S\ref*{sec:model}}} & \mbox{\hyperref[nt:Zz]{p.~\pageref*{nt:Zz}}} \\
+$\mathsf P$, $\mathsf P^*$ & Pauli labels $\mathbb F_2^2$ and the nonzero ones & \mbox{\hyperref[sec:model]{\S\ref*{sec:model}}} & \mbox{\hyperref[nt:P]{p.~\pageref*{nt:P}}} \\
+$p_d(\tau)$ & noiseless limit probability of recovering the whole qubit & \mbox{\hyperref[sec:model]{\S\ref*{sec:model}}} & \mbox{\hyperref[nt:p]{p.~\pageref*{nt:p}}} \\
+$p_\kappa(\tau)$ & limit probability of recovering something & \mbox{\hyperref[sec:model]{\S\ref*{sec:model}}} & \mbox{\hyperref[nt:pk]{p.~\pageref*{nt:pk}}} \\
+$p$, $\varepsilon$ & parameters of the fixed-time formulas & \mbox{\hyperref[sec:model]{\S\ref*{sec:model}}} & \mbox{\hyperref[nt:eps]{p.~\pageref*{nt:eps}}} \\
+$p_W(s)$ & annihilation probability of one seed of time $s$ & \mbox{\hyperref[sec:exact]{\S\ref*{sec:exact}}} & \mbox{\hyperref[nt:pW]{p.~\pageref*{nt:pW}}} \\
+$Q$ & the early qubits lost by the decoder & \mbox{\hyperref[sec:model]{\S\ref*{sec:model}}} & \mbox{\hyperref[nt:Q]{p.~\pageref*{nt:Q}}} \\
+$r_{x\beta}$ & mean number of erasures of type $(x,\beta)$ & \mbox{\hyperref[sec:cons]{\S\ref*{sec:cons}}} & \mbox{\hyperref[nt:rx]{p.~\pageref*{nt:rx}}} \\
+$r_*$, $\Lambda_*$ & location of the maximum of $f$ & \mbox{\hyperref[sec:model]{\S\ref*{sec:model}}} & \mbox{\hyperref[nt:as]{p.~\pageref*{nt:as}}} \\
+$s_a$ & time of the seed $a$ & \mbox{\hyperref[sec:model]{\S\ref*{sec:model}}} & \mbox{\hyperref[nt:s]{p.~\pageref*{nt:s}}} \\
+$s_*$ & cut-off time for late erasures & \mbox{\hyperref[sec:limit]{\S\ref*{sec:limit}}} & \mbox{\hyperref[nt:sstar]{p.~\pageref*{nt:sstar}}} \\
+$\mathrm{Sp}(4,2)$ & action of the two-qubit Clifford gates on labels & \mbox{\hyperref[sec:model]{\S\ref*{sec:model}}} & \mbox{\hyperref[nt:Sp]{p.~\pageref*{nt:Sp}}} \\
+$t_1$, $T$ & end of the branching phase and the final time & \mbox{\hyperref[sec:limit]{\S\ref*{sec:limit}}} & \mbox{\hyperref[nt:T]{p.~\pageref*{nt:T}}} \\
+$U$ & functionals vanishing on the erasure columns & \mbox{\hyperref[sec:model]{\S\ref*{sec:model}}} & \mbox{\hyperref[nt:U]{p.~\pageref*{nt:U}}} \\
+$u$ & a linear functional on $\mathsf P^D$ & \mbox{\hyperref[sec:model]{\S\ref*{sec:model}}} & \mbox{\hyperref[nt:u]{p.~\pageref*{nt:u}}} \\
+$V$ & span of the columns of all seeds except the diary, on $D$ & \mbox{\hyperref[sec:model]{\S\ref*{sec:model}}} & \mbox{\hyperref[nt:V]{p.~\pageref*{nt:V}}} \\
+$V_J$ & span of the columns of $J$ erasures & \mbox{\hyperref[sec:cons]{\S\ref*{sec:cons}}} & \mbox{\hyperref[nt:VJ]{p.~\pageref*{nt:VJ}}} \\
+$\mathcal X$ & everything except $A$, $E$, $D$ & \mbox{\hyperref[sec:branch]{\S\ref*{sec:branch}}} & \mbox{\hyperref[nt:Xc]{p.~\pageref*{nt:Xc}}} \\
+$y$ & solution of the logistic equation & \mbox{\hyperref[sec:limit]{\S\ref*{sec:limit}}} & \mbox{\hyperref[nt:y]{p.~\pageref*{nt:y}}} \\
+$Z_\alpha$, $Z_0$, $\Sigma$, $\Theta$ & the quantities of the one-qubit formula & \mbox{\hyperref[sec:model]{\S\ref*{sec:model}}} & \mbox{\hyperref[nt:one]{p.~\pageref*{nt:one}}} \\
+$\gamma$ & erasure rate per qubit & \mbox{\hyperref[sec:model]{\S\ref*{sec:model}}} & \mbox{\hyperref[nt:gamma]{p.~\pageref*{nt:gamma}}} \\
+$\Delta$ & the diary columns on $D$ & \mbox{\hyperref[sec:model]{\S\ref*{sec:model}}} & \mbox{\hyperref[nt:Delta]{p.~\pageref*{nt:Delta}}} \\
+$\delta$ & density of the random readout set at fixed times & \mbox{\hyperref[sec:model]{\S\ref*{sec:model}}} & \mbox{\hyperref[nt:delta]{p.~\pageref*{nt:delta}}} \\
+$\eta$, $\zeta$, $\rho_X$ & conditional probabilities in the noiseless formula & \mbox{\hyperref[sec:model]{\S\ref*{sec:model}}} & \mbox{\hyperref[nt:rho]{p.~\pageref*{nt:rho}}} \\
+$\theta_1$, $\theta_2$ & the two orbit functions & \mbox{\hyperref[sec:limit]{\S\ref*{sec:limit}}} & \mbox{\hyperref[nt:theta]{p.~\pageref*{nt:theta}}} \\
+$\kappa$ & total erasure rate $N\gamma$ & \mbox{\hyperref[sec:model]{\S\ref*{sec:model}}} & \mbox{\hyperref[nt:kappa]{p.~\pageref*{nt:kappa}}} \\
+$\Lambda$ & $\kappa e^{3\tau/5}$ & \mbox{\hyperref[sec:model]{\S\ref*{sec:model}}} & \mbox{\hyperref[nt:f]{p.~\pageref*{nt:f}}} \\
+$\lambda$ & $e^{3\tau/5}$ & \mbox{\hyperref[sec:model]{\S\ref*{sec:model}}} & \mbox{\hyperref[nt:lambda]{p.~\pageref*{nt:lambda}}} \\
+$\nu$ & $5\Lambda/6$ & \mbox{\hyperref[sec:cons]{\S\ref*{sec:cons}}} & \mbox{\hyperref[nt:nu]{p.~\pageref*{nt:nu}}} \\
+$\Pi^x_{ak\beta}$ & Poisson number of meetings & \mbox{\hyperref[sec:model]{\S\ref*{sec:model}}} & \mbox{\hyperref[nt:Pi]{p.~\pageref*{nt:Pi}}} \\
+$\sigma(\chi)$ & sum of $\theta_1(\chi q)$ over $q\in L\setminus0$ & \mbox{\hyperref[sec:limit]{\S\ref*{sec:limit}}} & \mbox{\hyperref[nt:sigma]{p.~\pageref*{nt:sigma}}} \\
+$\tau$ & time measured from $\frac53\ln N$ & \mbox{\hyperref[sec:model]{\S\ref*{sec:model}}} & \mbox{\hyperref[nt:tau]{p.~\pageref*{nt:tau}}} \\
+$\varphi_x(t)$ & the labels on site $x$ as a linear function of the seed labels & \mbox{\hyperref[sec:model]{\S\ref*{sec:model}}} & \mbox{\hyperref[nt:phi]{p.~\pageref*{nt:phi}}} \\
+$\varphi^\infty_x$ & its limit & \mbox{\hyperref[sec:model]{\S\ref*{sec:model}}} & \mbox{\hyperref[nt:phiinf]{p.~\pageref*{nt:phiinf}}} \\
+$\Psi$ & the maps $\varphi_x$, $x\in D$, together & \mbox{\hyperref[sec:model]{\S\ref*{sec:model}}} & \mbox{\hyperref[nt:Psi]{p.~\pageref*{nt:Psi}}} \\
+$\omega$ & symplectic form on $\mathsf P$ & \mbox{\hyperref[sec:model]{\S\ref*{sec:model}}} & \mbox{\hyperref[nt:omega]{p.~\pageref*{nt:omega}}} \\
+\end{longtable}}

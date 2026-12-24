@@ -1,0 +1,19 @@
+part (b): sup over Lambda in [0.001, 1000] of |kappa p - f(Lambda)|
+  kappa     4  sup 0.02103 at Lambda 0.464  kappa*sup 0.084
+  kappa    16  sup 0.00487 at Lambda 0.464  kappa*sup 0.078
+  kappa    64  sup 0.00138 at Lambda 4.64  kappa*sup 0.089
+  kappa   256  sup 0.00076 at Lambda 4.64  kappa*sup 0.195
+  kappa  1024  sup 0.00091 at Lambda 0.681  kappa*sup 0.936
+r* 1.524122  Lambda* 0.793768  f(Lambda*) 0.296530  grid max 0.296530
+threshold, N = 64: P(I_t > 0) at t - (5/3) ln N = -4 -2 0 2 4 7
+  kappa   0  0.101 0.282 0.511 0.713 0.832 0.919   kappa*max 0.000
+  kappa   1  0.080 0.156 0.224 0.178 0.119 0.029   kappa*max 0.224
+  kappa   4  0.059 0.071 0.031 0.015 0.004 0.000   kappa*max 0.285
+  kappa  16  0.024 0.003 0.002 0.000 0.000 0.000   kappa*max 0.384
+  kappa  64  0.000 0.000 0.000 0.000 0.000 0.000   kappa*max 0.000
+threshold, N = 256: P(I_t > 0) at t - (5/3) ln N = -4 -2 0 2 4 7
+  kappa   0  0.108 0.238 0.474 0.670 0.824 0.902   kappa*max 0.000
+  kappa   1  0.104 0.198 0.228 0.200 0.106 0.032   kappa*max 0.228
+  kappa   4  0.046 0.064 0.038 0.020 0.010 0.000   kappa*max 0.256
+  kappa  16  0.014 0.004 0.004 0.000 0.000 0.000   kappa*max 0.224
+  kappa  64  0.000 0.000 0.000 0.000 0.000 0.000   kappa*max 0.000

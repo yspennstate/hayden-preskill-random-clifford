@@ -1,0 +1,570 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amssymb,mathtools,graphicx,longtable,array,booktabs}
+\usepackage{tikz}
+\usetikzlibrary{decorations.pathreplacing}
+\usepackage[hidelinks]{hyperref}
+\usepackage[nameinlink,capitalise,noabbrev]{cleveref}
+\pdflinkmargin=0pt
+\pagestyle{plain}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\makeatletter
+\def\section{\@startsection{section}{1}\z@{.7\linespacing\@plus\linespacing}{.5\linespacing}{\normalfont\large\bfseries\centering}}
+\makeatother
+
+\newcommand{\nt}[1]{\phantomsection\label{nt:#1}}
+\newcommand{\Pp}{\mathsf P}
+\newcommand{\Ps}{\mathsf P^{*}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Sp}{Sp}
+
+\title[Hayden--Preskill recovery with erasures in random Clifford circuits]{Hayden--Preskill recovery with erasures in all-to-all random Clifford circuits}
+\author{Yitzchak Shmalo}
+\thanks{\textit{Email address:} \texttt{yspennstate@gmail.com}}
+\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\date{December 2026}
+\subjclass[2020]{81P45, 81P73, 60J80}
+\keywords{Hayden--Preskill protocol, random Clifford circuits, quantum erasure, scrambling, operator spreading, noisy quantum circuits}
+
+\begin{document}
+
+\begin{abstract}
+A qubit entangled with a reference is one of $N$ qubits which evolve by random two-qubit Clifford gates on random pairs, while qubits are erased at total rate $\kappa$. A decoder knows the circuit and the erasures. We determine the limit law, as $N\to\infty$, of the information which $d$ of the qubits and the early radiation carry about the reference at time $\frac53\ln N+\tau$: it is a difference of ranks of random binary matrices built from Poisson variables whose means are products of squared Gaussians, and we express its distribution through Gaussian expectations and one-dimensional integrals. If $\kappa\to\infty$, the probability of recovering anything tends to zero, uniformly in the time. For large $\kappa$, the largest probability over $\tau$ of recovering anything in the limit law is asymptotic to $0.2965\ldots\,d/\kappa$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Hayden and Preskill \cite{HP} asked how soon a diary thrown into an old black hole can be read from its radiation, and showed that if the internal dynamics is sufficiently random then a few qubits more than the size of the diary suffice. The conjecture that black holes are fast scramblers \cite{SS,LSHOH} puts the time needed for such randomness at the order of the logarithm of the number of degrees of freedom. We ask what happens in between, and under noise: how does the probability of recovery grow with time in a circuit whose two-body gates act on arbitrary pairs, and how much erasure does it tolerate? We take the gates to be random Clifford gates, for which the question can be answered exactly. Statements about black holes below are statements about this circuit.
+
+The model has $N$ qubits. One of them, the diary, is maximally entangled with a reference $A$, and each of the others shares a Bell pair with a qubit of an environment $E$. Two-qubit gates, drawn uniformly from the Clifford group, act on uniformly random pairs at total rate $N/2$, and qubits are erased at total rate $\kappa$. At time $t$ the decoder holds $E$ and a set $D$ of $d$ qubits of the system, and knows the gates and the places and times of the erasures. The quantity of interest is the mutual information $I_t=I(A;ED)$, which takes the values $0$ (nothing), $1$ (one classical bit) and $2$ (the whole qubit).
+
+The main result (\cref{thm:limit}) is the limit law of $I_t$ for $t=\frac53\ln N+\tau$, which corresponds to $\frac56N\ln N+\tau N/2$ gates. It has the following description. The diary and every erasure start an operator which spreads forward in time; its size, on the scale of $N$, is governed by a standard Gaussian vector $G_a\in\mathbb R^3$, one component for each Pauli operator. Every readout qubit spreads backward in time, with a second Gaussian vector $H_x$. The two clouds meet a Poisson number of times,
+\[
+\Pi^x_{ak\beta}\sim\mathrm{Poisson}\Bigl(\tfrac16\,e^{3(\tau-s_a)/5}\,G_{ak}^2H_{x\beta}^2\Bigr),
+\]
+where $s_a$ is the time of the erasure, $k$ and $\beta$ are Pauli labels and $x\in D$. Each meeting writes a Pauli label on the readout qubit $x$, and $I_t$ converges to the number of dimensions which the diary adds to the space spanned by the columns of the erasures. We compute the distribution of this number (\cref{thm:exact}). Without noise the probability of recovering the whole qubit tends to
+\[
+1-3\,\E\,\eta^d+2\,\E\,\zeta^d,
+\]
+where $\eta$ and $\zeta$ are explicit functions of one Gaussian vector (\cref{thm:noiseless}). The expectations over the Gaussian vector cannot be replaced by its mean: the randomness of the first and last gates does not average out as $N\to\infty$.
+
+The total erasure rate $\kappa$ is the natural parameter. If it is fixed and positive, the probability of recovering something has a positive limit, which tends to $0$ both for $\tau\to-\infty$ and for $\tau\to\infty$, so that there is a best time to decode. If it tends to infinity, recovery fails at all times (\cref{thm:threshold}); the same holds for depolarizing noise whose locations are not recorded. In the limit law at large $\kappa$ we have, uniformly in $\tau$,
+\[
+\kappa\,\PP(I_\infty>0)\approx d\,f\bigl(\kappa e^{3\tau/5}\bigr),\qquad f(\Lambda)=\frac{3\Lambda/2}{(1+5\Lambda/3)^{2}}\Bigl(2-\frac{1}{\sqrt{1+5\Lambda/3}}\Bigr),
+\]
+and at times with $\kappa e^{3\tau/5}$ bounded the recovery of the full qubit has probability $O(\kappa^{-2})$ (\cref{thm:strong}). Before the window $t=\frac53\ln N+\tau$, at any fixed time, the law of $I_t$ for a readout set of positive density is elementary and does not involve Gaussians (\cref{thm:time}).
+
+For Clifford dynamics the criterion for perfect recovery in the Hayden--Preskill protocol was found by Yoshida \cite{Yoshida}, and efficient decoders for the protocol were given by Yoshida and Kitaev \cite{YK}. Effects of decoherence on the protocol and on the related teleportation experiment are studied in \cite{YY,BK}. For circuits on the complete graph with Haar random gates, $\frac56N\ln N$ gates are necessary and sufficient, to leading order, for anticoncentration of the output distribution \cite{DHB}, and scrambling and decoupling times of random circuits are studied in \cite{BF}. The size distribution of a single operator in all-to-all models has been computed in Sachdev--Ye--Kitaev and Brownian models \cite{QS,Xu}. The passage of a density dependent Markov process from a branching phase to a deterministic phase with a random delay, which occurs here for every seed, is analysed in general in \cite{BHKK}. Transitions caused by noise or by coupling to an environment are known for scrambling and decoding in a circuit which exchanges qubits with its surroundings \cite{WKMA}, and for many-body teleportation coupled to an environment \cite{ZZY}. The scale $1/N$ of the error rate per qubit is also known for global properties of noisy random circuits: linear cross-entropy benchmarking stops approximating fidelity at a sharp transition in the product of the error rate and the number of qudits \cite{Ware}, and under depolarizing noise the spreading of an operator changes its character at an error rate per cycle of order $1/N$ \cite{Dowling}. What is computed here is the law of the recoverable information inside such a window.
+
+\section{The model and the results}\label{sec:model}
+
+\subsection{The circuit}
+Let $N\ge 3$\nt{N} and label the qubits of the system $0,\dots,N-1$. Qubit $0$ forms a Bell pair with the reference $A$\nt{A}, and each qubit $j\ge1$ forms a Bell pair with a qubit $E_j$. At the points of a Poisson process of rate $N/2$ a uniformly random unordered pair of qubits receives a uniformly random two-qubit Clifford gate, so that each qubit takes part in gates at rate $1$. At the points of a Poisson process of rate $N\gamma$\nt{gamma} a uniformly random qubit is erased: its state is handed to the environment, and it is replaced by one half of a new Bell pair whose other half also goes to the environment. All choices are independent. We write $\kappa=N\gamma$\nt{kappa} for the total erasure rate.
+
+Let $Q\subseteq\{1,\dots,N-1\}$\nt{Q} be a fixed set of qubits, and let $E$\nt{E} denote the qubits $E_j$ with $j\notin Q$; thus the decoder may have lost some of the early qubits ($Q=\emptyset$ is the usual protocol). Let $D$\nt{D} be a set of $d$\nt{d} qubits of the system, chosen independently of the circuit. We study
+\nt{I}\[
+I_t=I(A;ED)\quad\text{at time }t,
+\]
+computed in bits for a given circuit and a given record of the erasures.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1cm,y=0.52cm,line width=0.5pt,font=\small]
+\foreach \y/\lab in {6/$A$,5/0} {\draw (0,\y) -- (8,\y); \node[left] at (0,\y) {\lab};}
+\draw (0,6) to[out=180,in=180,looseness=1.6] (0,5);
+\foreach \y/\z/\j in {4/-1/1,3/-2/2,2/-3/3} {\draw (0,\y) -- (8,\y); \node[above right,inner sep=1pt] at (0,\y) {\j};
+  \draw (0,\z) -- (8,\z); \node[above right,inner sep=1pt] at (0,\z) {$E_\j$};
+  \draw[gray] (0,\y) to[out=180,in=180,looseness=0.7] (0,\z);}
+\draw[dashed,gray] (0.75,1.4) rectangle (7.2,5.6);
+\foreach \x/\a/\b in {1.1/5/4,1.7/3/2,2.3/4/2,3.0/5/3,3.7/4/3,4.6/5/2,5.3/4/2,6.0/5/3,6.7/3/2} {
+  \draw (\x,\a) -- (\x,\b); \fill (\x,\a) circle (1.3pt); \fill (\x,\b) circle (1.3pt);}
+\foreach \x/\y in {4.1/5,5.65/3} {\node[draw,fill=white,inner sep=1.5pt] at (\x,\y) {$\times$};}
+\draw[decorate,decoration={brace,amplitude=4pt}] (8.15,5.2) -- (8.15,3.8) node[midway,right=5pt] {$D$};
+\draw[decorate,decoration={brace,amplitude=4pt}] (8.15,-0.8) -- (8.15,-3.2) node[midway,right=5pt] {$E$};
+\end{tikzpicture}
+\caption{The protocol with $N=4$ and $d=2$. Arcs are Bell pairs, vertical segments are two-qubit Clifford gates on random pairs, and a cross is a heralded erasure. The decoder holds $E$ and the qubits in $D$ and knows the gates and the crosses.}
+\label{fig:protocol}
+\end{figure}
+
+\subsection{A rank criterion}
+Let $\Pp=\F_2^2$\nt{P} be the set of labels of the single-qubit Pauli operators up to phase, with the symplectic form $\omega(v,w)=v_1w_2+v_2w_1$\nt{omega}, and let $\Ps=\Pp\setminus\{0\}$. For $v,w\in\Ps$ one has $\omega(v,w)=1$ exactly when $v\ne w$. A two-qubit Clifford gate acts on the labels $\Pp^2$ by an element of $\Sp(4,2)$\nt{Sp}, and a uniform gate gives a uniform element of this group of order $720$.
+
+We call the following objects \emph{seeds}: the diary (site $0$, time $0$), each lost qubit $j\in Q$ (site $j$, time $0$), and each erasure (with its site $i_a$ and its time $s_a$). Seeds are indexed by $a$\nt{a}, with $a=0$ the diary. Let $K$\nt{K} be the direct sum of copies of $\Pp$, one for each seed, and let $\pi_a\colon K\to\Pp$ be the projection to the copy of $a$. To each site $x$ we attach a linear map $\varphi_x(t)\colon K\to\Pp$\nt{phi}. At time $0$ we have $\varphi_0=\pi_0$, $\varphi_j=\pi_j$ for $j\in Q$ and $\varphi_x=0$ otherwise. A gate on the sites $(i,j)$ replaces $(\varphi_i,\varphi_j)$ by $S\circ(\varphi_i,\varphi_j)$, where $S\in\Sp(4,2)$ is the action of the gate, and an erasure $a$ adds $\pi_a$ to $\varphi_{i_a}$. Let
+\[
+\Psi=(\varphi_x(t))_{x\in D}\colon K\to\Pp^D ,
+\]
+\nt{Psi}let $\Delta$\nt{Delta} be the restriction of $\Psi$ to the copy of $\Pp$ belonging to the diary, and let $V$\nt{V} be the image under $\Psi$ of all the other copies.
+
+\begin{lemma}\label{lem:crit}
+$I_t=\dim\bigl((\Delta\Pp+V)/V\bigr)=\rank[\,\Delta\mid V\,]-\rank V$.
+\end{lemma}
+
+For $\kappa=0$ and $Q=\emptyset$ there are no seeds besides the diary, $I_t=\rank\Delta$, and recovery is perfect exactly when $\Delta$ is one-to-one, which is the criterion of Yoshida \cite[Theorem 1]{Yoshida}. The column of each seed evolves under the gates alone and is not changed by later erasures. Consequently additional erasures or lost qubits can only enlarge $V$ and decrease $I_t$.
+
+\subsection{The limit law}
+Let $\lambda=e^{3\tau/5}$\nt{lambda}. Let $s_a=0$ for the diary and the lost qubits, and let the other $s_a$\nt{s} be the points of a Poisson process of rate $\kappa$ on $[0,\infty)$. Let $G_a=(G_{ak})_{k\in\Ps}$\nt{G} and $H_x=(H_{x\beta})_{\beta\in\Ps}$\nt{H}, for all seeds $a$ and all $x\in D$, be independent standard Gaussian vectors in $\mathbb R^3$. Given these, let $\Pi^x_{ak\beta}$\nt{Pi} be independent Poisson variables with means $\frac{\lambda}{6}e^{-3s_a/5}G_{ak}^2H_{x\beta}^2$, and define $\varphi^\infty_x\colon K\to\Pp$ by
+\begin{equation}\label{eq:phiinf}
+\varphi^\infty_x(q)=\sum_a\sum_{k,\beta\in\Ps}\Pi^x_{ak\beta}\,\omega(k,q_a)\,\beta ,\qquad q=(q_a)\in K,
+\end{equation}
+\nt{phiinf}the sum being taken in $\Pp$. Since $\sum_ae^{-3s_a/5}<\infty$ almost surely, only finitely many of the $\Pi^x_{ak\beta}$ are different from zero. Let $\Delta^\infty$ and $V^\infty$ be defined from $\Psi^\infty=(\varphi^\infty_x)_{x\in D}$ as $\Delta$ and $V$ are defined from $\Psi$, and put $I_\infty=\rank[\Delta^\infty\mid V^\infty]-\rank V^\infty$\nt{Iinf}.
+
+\begin{theorem}\label{thm:limit}
+Fix $\kappa\ge0$, $\tau\in\mathbb R$, a set $Q$ and a set $D$ of $d$ sites which does not meet $\{0\}\cup Q$. Let $N\gamma=\kappa$ and $t=\frac53\ln N+\tau$\nt{tau}. Then $\PP(I_t=j)\to\PP(I_\infty=j)$ for $j=0,1,2$ as $N\to\infty$, where the probability on the left is over the gates and the erasures.
+\end{theorem}
+
+In \eqref{eq:phiinf} a column of the diary, or of an erasure, is nonzero on the readout qubit $x$ only through the meetings counted by $\Pi^x_{ak\beta}$, and a meeting with labels $(k,\beta)$ writes $\beta$ on $x$ in the columns $q_a$ with $\omega(k,q_a)=1$.
+
+\subsection{The distribution of the limit}
+For $u=(u_x)_{x\in D}\in\Pp^D$ we also write $u$ for the linear functional $v\mapsto\sum_x\omega(u_x,v_x)$ on $\Pp^D$\nt{u}; every linear functional arises in this way. Put
+\[
+b_u=\frac{2\lambda}{3}\sum_{x\colon u_x\ne0}\bigl(\lvert H_x\rvert^2-H_{xu_x}^2\bigr),\qquad w_u=\frac{1}{1+b_u}.
+\]
+\nt{b}For a subspace $W\subseteq\Pp^D$ of dimension $k$, and with $L$ running over its two-dimensional subspaces, let
+\nt{W}\begin{align*}
+J_L&=\int_0^1\Bigl(1-\prod_{u\in L\setminus0}(1+vb_u)^{-1/2}\Bigr)\frac{dv}{v},\\
+Z(W)&=\exp\Bigl(-\kappa\,4^{-k}\Bigl[5\sum_{u\in W\setminus0}\ln(1+b_u)+10\sum_{L\subseteq W}J_L\Bigr]\Bigr),\\
+n(W)&=2^{-k}\Bigl[1+\sum_{u\in W\setminus0}w_u\Bigr],\\
+z(W)&=4^{-k}\Bigl[1+3\sum_{u\in W\setminus0}w_u+6\sum_{L\subseteq W}\prod_{u\in L\setminus0}w_u^{1/2}\Bigr].
+\end{align*}
+\nt{Zz}
+
+\begin{theorem}\label{thm:exact}
+Let $U=\{u\in\Pp^D\colon u(v)=0\text{ for all }v\in V^\infty\}$\nt{U}. Conditionally on $H=(H_x)_{x\in D}$, for every subspace $W$,
+\begin{equation}\label{eq:mobius}
+\PP(U=W\mid H)=\sum_{W'\supseteq W}(-1)^{j}\,2^{j(j-1)/2}\,Z(W')\,z(W')^{\lvert Q\rvert},\qquad j=\dim W'-\dim W,
+\end{equation}
+and
+\[
+\PP(I_\infty=0)=\E\,z(U),\quad \PP(I_\infty=1)=3\,\E\bigl[n(U)-z(U)\bigr],\quad \PP(I_\infty=2)=\E\bigl[1-3n(U)+2z(U)\bigr].
+\]
+\end{theorem}
+
+Thus the law of $I_\infty$ is an expectation, over the $3d$ Gaussians in $H$, of elementary functions and of the one-dimensional integrals $J_L$. For one readout qubit it reads as follows.
+
+\begin{corollary}\label{cor:one}
+Let $d=1$, $Q=\emptyset$, and write $H=(H_\alpha)_{\alpha\in\Ps}$. Put $b_\alpha=\frac{2\lambda}{3}(\lvert H\rvert^2-H_\alpha^2)$, $w_\alpha=(1+b_\alpha)^{-1}$, $\Sigma=\sum_\alpha w_\alpha$, $\Theta=\prod_\alpha w_\alpha^{1/2}$, $Z_\alpha=(1+b_\alpha)^{-5\kappa/4}$, and
+\[
+Z_0=\exp\Bigl(-\frac{5\kappa}{16}\Bigl[\sum_{\alpha}\ln(1+b_\alpha)+2\int_0^1\Bigl(1-\prod_\alpha(1+vb_\alpha)^{-1/2}\Bigr)\frac{dv}{v}\Bigr]\Bigr).
+\]
+\nt{one}Then
+\begin{align*}
+\PP(I_\infty>0)&=\E\Bigl[\frac34\sum_\alpha Z_\alpha(1-w_\alpha)-\frac{Z_0}{16}\,(21-9\Sigma+6\Theta)\Bigr],\\
+\PP(I_\infty=2)&=\frac18\,\E\bigl[Z_0\,(3-3\Sigma+6\Theta)\bigr].
+\end{align*}
+\end{corollary}
+
+\subsection{Consequences}
+Without noise the Gaussians of the readout qubits can be traded for that of the diary. Let $G=G_0$ and define, for $\{X,Y,Z\}=\Ps$,
+\[
+\begin{gathered}
+\rho_X=\Bigl(1+\tfrac23\lambda\,(G_Y^2+G_Z^2)\Bigr)^{-1}\quad(\text{and cyclically}),\\
+\eta=\frac{1+3\rho_X}{4},\qquad\zeta=\frac{1+3\sum_k\rho_k+6\sqrt{\rho_X\rho_Y\rho_Z}}{16}.
+\end{gathered}
+\]
+\nt{rho}
+
+\begin{theorem}\label{thm:noiseless}
+Let $\kappa=0$ and $Q=\emptyset$. Then
+\[
+\PP(I_\infty=2)=p_d(\tau):=1-3\,\E\eta^d+2\,\E\zeta^d,\quad \PP(I_\infty=1)=3\bigl(\E\eta^d-\E\zeta^d\bigr),\quad \PP(I_\infty=0)=\E\zeta^d .
+\]
+The function $p_d$\nt{p} increases from $0$ to $p_d(\infty)=1-3\cdot4^{-d}+2\cdot16^{-d}$, and
+\[
+p_d(\infty)-p_d(\tau)\sim\frac{81}{20}\,d\,\bigl(4^{-d}-2\cdot16^{-d}\bigr)\,\tau\,e^{-3\tau/5}\qquad(\tau\to\infty).
+\]
+\end{theorem}
+
+The limit $p_d(\infty)$ is the probability that a uniformly random $2d\times2$ binary matrix has rank $2$, which is what a uniformly random Clifford unitary on all $N$ qubits would give in the limit $N\to\infty$.
+
+For the next statement let $Q=\emptyset$ and $p_\kappa(\tau)=\PP(I_\infty>0)$\nt{pk}. Put
+\[
+f(\Lambda)=\frac{3\Lambda/2}{(1+5\Lambda/3)^{2}}\Bigl(2-\frac{1}{\sqrt{1+5\Lambda/3}}\Bigr)\qquad(\Lambda>0).
+\]
+\nt{f}
+
+\begin{theorem}\label{thm:strong}
+Let $Q=\emptyset$.
+\begin{enumerate}
+\item[(a)] For all $\kappa>0$ and $\tau\in\mathbb R$,
+\[
+p_\kappa(\tau)\le B_\kappa(\tau):=\frac34\sum_{u\in\Pp^D\setminus0}\E\,\frac{b_u}{(1+b_u)^{1+5\kappa/4}}\le\frac{3\,(4^d-1)}{5\mathrm e\kappa},
+\]
+where $\mathrm e=2.718\ldots$. In particular $p_\kappa(\tau)\to0$ as $\tau\to\pm\infty$.
+\item[(b)] $\displaystyle\sup_{\tau\in\mathbb R}\bigl\lvert\kappa\,p_\kappa(\tau)-d\,f(\kappa e^{3\tau/5})\bigr\rvert\to0$ as $\kappa\to\infty$.
+\item[(c)] For all $\kappa\ge0$ and $\tau$, $\PP(I_\infty=2)\le\frac58\,d(3d+2)\,e^{6\tau/5}$.
+\end{enumerate}
+\end{theorem}
+\nt{B}
+
+The function $f$ has a single maximum, at $\Lambda_*=\frac35(r_*^2-1)=0.7938\ldots$\nt{as}, where $r_*$ is the root in $(1,\infty)$ of $4r^3-3r^2-8r+5=0$, and $f(\Lambda_*)=0.29653\ldots$. Hence $\kappa\max_\tau p_\kappa(\tau)\to d\,f(\Lambda_*)$. At times with $\kappa e^{3\tau/5}$ bounded, part (c) shows that the full qubit is recovered with probability $O(\kappa^{-2})$, so that the leading term in (b) comes from $I_\infty=1$. For every $\kappa>0$ the function $p_\kappa$ is continuous, positive and tends to $0$ at both ends; it therefore attains its maximum, and there is a best time to decode.
+
+\begin{theorem}\label{thm:threshold}
+Let $D$ consist of $d$ fixed qubits other than qubit $0$, and let $\gamma=\gamma_N$ with $N\gamma_N\to\infty$. Then $\sup_{t\ge0}\PP(I_t>0)\to0$. Suppose instead of the erasures that at the points of the same Poisson process the chosen qubit is depolarized, that is, replaced by the maximally mixed state, and that the places and times are not recorded. Then $\sup_{t\ge0}\E\,I(A;ED)\to0$, the expectation being over the gates.
+\end{theorem}
+
+Together with \cref{thm:limit}, this says that the critical erasure rate per qubit, measured in units of the gate rate, is of order $1/N$, and that $N\gamma$ is the parameter of the critical window.
+
+\subsection{Fixed times}
+At times which do not grow with $N$, a readout set of positive density is needed to see anything. The statement is then elementary.
+
+\begin{theorem}\label{thm:time}
+Let $\gamma=0$, $Q=\emptyset$, and let each qubit belong to $D$ independently with probability $\delta\in(0,1]$\nt{delta}. For $t\ge0$ put $\varepsilon=e^{-3t/5}$ and $p=\varepsilon/(\delta+(1-\delta)\varepsilon)$\nt{eps}. Then
+\begin{align*}
+\PP(I_t=0)&=(1-\delta)\,p^{3/2}+O(e^{6t/5}/N),\\
+\PP(I_t=1)&=3(1-\delta)\,(p-p^{3/2})+O(e^{6t/5}/N),\\
+\PP(I_t=2)&=1-3(1-\delta)\,p+2(1-\delta)\,p^{3/2}+O(e^{6t/5}/N),
+\end{align*}
+where the constants in the error terms are absolute.
+\end{theorem}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.78\textwidth]{fig_time.pdf}
+\caption{Fixed times, no noise. Lines: the formulas of \cref{thm:time} without the error terms. Points: $8000$ circuits with $N=4096$; for each circuit the average over the random set $D$ is taken exactly. The standard errors are smaller than the symbols.}
+\label{fig:time}
+\end{figure}
+
+\section{The criterion and the branching phase}\label{sec:branch}
+
+We first reduce the mutual information to the two ranks of \cref{lem:crit}. We then describe the start of the evolution of one seed, when few sites are occupied and they rarely meet each other.
+
+\begin{proof}[Proof of \cref{lem:crit}]
+The state of the reference, the system, the environment and all erased states is a pure stabilizer state. Let $\mathcal X$ consist of everything except $A$, $E$ and $D$\nt{Xc}. Purity gives $I(A;ED)=2-I(A;\mathcal X)$. For a stabilizer state the entropy of a set of qubits $R$ is $\lvert R\rvert$ minus the number of independent stabilizers supported on $R$ \cite{FCYBC}. Since the reduced state of $A$ is maximally mixed, this shows that $I(A;\mathcal X)$ is the dimension of the space of components on $A$ of the stabilizers supported on $A\cup\mathcal X$.
+
+The stabilizer group is generated by the images, under the circuit, of the stabilizers of the initial Bell pairs, including the pairs which are consumed at the erasures. An element is determined by one label in $\Pp$ for each pair: a label $q_0$ for the pair with $A$, a label $q_j$ for the pair with $E_j$, and a label for each erasure. Just before the erasure $a$ the element has some label $c_a$ on the site $i_a$, which is a linear function of the labels of the earlier pairs; the erasure moves $c_a$ to the environment and puts on the site the label of the new pair. Writing this new label as $c_a+q_a$ is a triangular, invertible change of variables which does not affect $q_0$. In the new variables an erasure keeps the content of the site and adds $q_a$, which is the rule defining $\varphi_x$. The element is supported on $A\cup\mathcal X$ exactly when $q_j=0$ for $j\notin Q$, $j\ge1$, and it is trivial on $D$, that is, $\Psi(q)=0$ for $q=(q_0,q')\in K$. Hence $I(A;\mathcal X)$ is the dimension of $\{q_0\in\Pp\colon\Delta q_0\in V\}$, which is $2-\dim\bigl((\Delta\Pp+V)/V\bigr)$.
+\end{proof}
+
+Consider now a single seed, and call a site \emph{occupied} if $\varphi_x\ne0$ on the two-dimensional space of that seed; it has rank $1$ or $2$. The next lemma describes the idealised process in which every gate which touches an occupied site has an empty site as its other partner.
+
+\begin{lemma}\label{lem:branch}
+In the idealised process there is at all times exactly one site of rank $2$, and the numbers $K_k$\nt{Kk} of sites of rank $1$ with kernel $\{0,k\}$, $k\in\Ps$, are independent immigration--birth processes with immigration rate $3/10$ and birth rate $3/5$. At time $s$ after the seed,
+\begin{equation}\label{eq:NB}
+\E\,x^{K_k(s)}=\Bigl(\frac{\varepsilon}{1-(1-\varepsilon)x}\Bigr)^{1/2},\qquad\varepsilon=e^{-3s/5},\quad 0\le x\le1 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+On a site of rank $2$ the map $\varphi_x$ is an isomorphism, so for the pair formed with an empty site the joint map $\Pp\to\Pp^2$ pulls the symplectic form of $\Pp^2$ back to a nonzero form. After the gate it is uniformly distributed over the maps with this property. There are $20$ two-dimensional subspaces of $\F_2^4$ on which the form is nondegenerate: one is the first factor, one the second, and $18$ project onto one factor and onto a line in the other. Hence exactly one of the two sites has rank $2$ after the gate, and with probability $9/10$ the other has rank $1$; its kernel is each of the three lines equally often. On a site of rank $1$ with kernel $\{0,k\}$ the joint map with an empty site has rank one, and after the gate its image is a uniform nonzero vector of $\F_2^4$. So the two sites are both occupied, necessarily with the same kernel, with probability $9/15=3/5$, and otherwise exactly one of them is occupied. Since the rank-$2$ site takes part in gates at rate $1$, as does every site of rank $1$, this gives the rates. The generating function $g(s,x)=\E x^{K_k(s)}$ of the immigration--birth process is determined by $\partial_sg=(x-1)\bigl(\frac3{10}g+\frac35x\,\partial_xg\bigr)$, $g(0,x)=1$, and one checks directly that the right side of \eqref{eq:NB} satisfies both.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:time}]
+There is one seed. For $v\in\Ps$ let $m_v(t)$\nt{m} be the number of sites with $\varphi_xv\ne0$. A gate on one such site and one other site raises $m_v$ by one with probability $3/5$, a gate on two such sites does not raise it, and a given pair of sites receives gates at rate $1/(N-1)$. Hence $m_v$ is dominated by a Yule process with rate $\frac35\frac{N}{N-1}$, and the number $M$ of occupied sites\nt{M}, which is at most $m_v+m_{v'}$ for $v\ne v'$, satisfies $\E M(t)^2\le C e^{6tN/(5(N-1))}$. The true process and the idealised one differ only if a gate joins two occupied sites, which happens at rate at most $M^2/(2(N-1))$, or through the difference between the rates $M(N-M)/(N-1)$ and $M$ of gates joining an occupied and an empty site. The two can therefore be coupled so that they agree up to time $t$ outside an event of probability $O(e^{6t/5}/N)$; the bound is trivial when $e^{6t/5}\ge N$, and otherwise $e^{6tN/(5(N-1))}\le Ce^{6t/5}$.
+
+In the idealised process a vector $v\in\Ps$ lies in the kernel of the rank-one sites of type $v$ and of no other occupied site, so the number of sites with $\varphi_xv\ne0$ is $1+\sum_{k\ne v}K_k$, and the number of occupied sites is $1+\sum_kK_k$. The set $D$ is independent of the circuit. By \eqref{eq:NB},
+\[
+\PP(\Psi v=0)=\E(1-\delta)^{1+\sum_{k\ne v}K_k}=(1-\delta)\,p,\qquad
+\PP(\Psi=0)=\E(1-\delta)^{1+\sum_kK_k}=(1-\delta)\,p^{3/2},
+\]
+since $\varepsilon/(1-(1-\varepsilon)(1-\delta))=p$. The rank of $\Psi=\Delta$ is $2$ minus the dimension of its kernel, and inclusion and exclusion over the three nonzero vectors of $\Pp$ give the three probabilities.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{fig_spread.pdf}
+\caption{The spreading of one column, $N=4096$. Left: the fraction of sites $x$ with $\varphi_xv\ne0$, for one $v$, in $12$ circuits; the dotted line is $t=\frac53\ln N$. The curves have the same shape and are shifted against each other by a random time. Right: the distribution function of this fraction at three times in $4000$ circuits (circles) against $1-\exp\bigl(-x/(\lambda(1-4x/3))\bigr)$, $0\le x<3/4$, which follows from \cref{lem:poisson} and the proof of \cref{prop:fixed} (lines).}
+\label{fig:spread}
+\end{figure}
+
+\section{Proof of the limit law}\label{sec:limit}
+
+\subsection{Late erasures}
+\begin{lemma}\label{lem:late}
+Let $t=\frac53\ln N+\tau$. The probability that some erasure later than time $s_*$ has a nonzero column on $D$\nt{sstar} is at most $\frac{10}3\,d\kappa\,e^{3(\tau-s_*)/5}(1+o(1))$.
+\end{lemma}
+
+\begin{proof}
+Let the erasure happen at time $s$ and let $m_v$ be the number of sites on which its column $v$ is nonzero. As in the proof of \cref{thm:time}, $\frac{d}{du}\E m_v\le\frac35\frac{N}{N-1}\E m_v$ for the time $u$ since the erasure. The site of the erasure is uniform and the circuit is invariant under permutations of the sites, so a given site has $\varphi_xv\ne0$ with probability $\E m_v/N$. Using two basis vectors $v$ and the $d$ sites of $D$, the probability that this erasure acts on $D$ at time $t$ is at most $\frac{2d}{N}e^{\frac35(t-s)\frac N{N-1}}=2d\,e^{3(\tau-s)/5}(1+o(1))$, uniformly in $s\in[0,t]$. It remains to integrate over $s>s_*$ at rate $\kappa$.
+\end{proof}
+
+\subsection{Finitely many seeds}
+Let $\mathcal A$\nt{Aset} be a finite set of seeds and $K_{\mathcal A}$ the corresponding sum of copies of $\Pp$. For $q\in K_{\mathcal A}\setminus0$ let
+\[
+c(q)=\frac23\sum_{a\colon q_a\ne0}e^{-3s_a/5}\bigl(\lvert G_a\rvert^2-G_{aq_a}^2\bigr),\qquad\rho_q=\frac1{1+\lambda c(q)},
+\]
+\nt{c}and for a two-dimensional subspace $L\subseteq K_{\mathcal A}$ let $\rho_L=\prod_{q\in L\setminus0}\rho_q^{1/2}$. Let $\theta_1$ be the function on $\Pp$ with $\theta_1(0)=1$ and $\theta_1=-1/3$ on $\Ps$, and for $\chi\colon L\to\Pp$ let $\theta_2(\chi)=1,-1/3,1/3$ according as the rank of $\chi$ is $0,1,2$\nt{theta}. The functions $\chi\mapsto\theta_1(\chi q)$ and $\chi\mapsto\theta_2(\chi|_L)$, together with the constant, form a basis of the functions on $\mathrm{Hom}(K_{\mathcal A},\Pp)$ which are invariant under $\Sp(2,2)$ acting on $\Pp$: they are the averages over $\Sp(2,2)$ of the characters of rank at most two.
+
+\begin{lemma}\label{lem:poisson}
+Define $\varphi^\infty_x$ by \eqref{eq:phiinf} with the seeds in $\mathcal A$. Conditionally on $(G_a)_{a\in\mathcal A}$, the maps $\varphi^\infty_x$, $x\in D$, are independent, their laws are invariant under $\Sp(2,2)$, and
+\[
+\E\bigl[\theta_1(\varphi^\infty_xq)\bigr]=\rho_q,\qquad\E\bigl[\theta_2(\varphi^\infty_x|_L)\bigr]=\rho_L .
+\]
+\end{lemma}
+
+\begin{proof}
+Independence is clear, and a permutation of the three labels $\beta$ permutes the components of $H_x$, which have the same law. By this invariance $\E\theta_1(\varphi^\infty_xq)=\E(-1)^{\omega(\alpha,\varphi^\infty_xq)}$ for any fixed $\alpha\in\Ps$, and $\E\theta_2(\varphi^\infty_x|_L)=\E(-1)^{\omega(\alpha,\varphi^\infty_xq_1)+\omega(\alpha',\varphi^\infty_xq_2)}$ for any bases $(q_1,q_2)$ of $L$ and $(\alpha,\alpha')$ of $\Pp$. Recall that $\E(-1)^{\Pi}=e^{-2\mu}$ for a Poisson variable $\Pi$ with mean $\mu$.
+
+For the first character, $\Pi^x_{ak\beta}$ enters with an odd coefficient exactly when $\omega(k,q_a)=1$ and $\omega(\alpha,\beta)=1$. If $q_a\ne0$, this is the case for two values of $k$ and two values of $\beta$. Given $H_x$ the character therefore has mean $\exp\bigl(-\tfrac\lambda2c(q)(H_{x\beta_1}^2+H_{x\beta_2}^2)\bigr)$, and averaging over the two Gaussians gives $\rho_q$. For the second character, the coefficient of $\Pi^x_{ak\beta}$ is $\omega\bigl(k,\,\omega(\alpha,\beta)(q_1)_a+\omega(\alpha',\beta)(q_2)_a\bigr)$. As $\beta$ runs over $\Ps$, the pair $(\omega(\alpha,\beta),\omega(\alpha',\beta))$ runs over the three nonzero pairs, so $q_\beta=\omega(\alpha,\beta)q_1+\omega(\alpha',\beta)q_2$ runs over $L\setminus0$. The mean given $H_x$ is $\prod_\beta\exp\bigl(-\tfrac\lambda2c(q_\beta)H_{x\beta}^2\bigr)$, and the average over the three Gaussians is $\rho_L$.
+\end{proof}
+
+\begin{proposition}\label{prop:fixed}
+Let the seeds in $\mathcal A$ have times $s_a^N\to s_a$, and let their sites be either fixed distinct sites or independent uniform sites. Let $D$ be a set of $d$ sites not containing any of the fixed ones, and $t=\frac53\ln N+\tau$. Then the joint law of the $\Sp(2,2)$-orbits of $\varphi_x(t)|_{K_{\mathcal A}}$, $x\in D$, converges to that of the orbits of $\varphi^\infty_x$, $x\in D$.
+\end{proposition}
+
+The proof takes up the rest of this subsection and the next two. Let $t_1=\frac5{12}\ln N$ and $T=\frac53\ln N+\tau$\nt{T}, so that $e^{3t_1/5}=N^{1/4}$.
+
+\emph{The branching phase.} Give every seed its own copy of the idealised process of \cref{lem:branch}, started at time $s^N_a$. The system agrees with these copies as long as no gate joins two occupied sites and no seed lands on an occupied site. The total number $M$ of occupied sites satisfies $\E M(t)^2\le Ce^{6t/5}$, so up to time $t_1$ these events, and the difference of the rates discussed in the proof of \cref{thm:time}, have probability $O(N^{-1/2})$. By \eqref{eq:NB} the numbers $K_{ak}(t_1)$ are independent, and $e^{-3t_1/5}K_{ak}(t_1)$ converges in law to $e^{-3s_a/5}G_{ak}^2/2$, a variable with the Gamma distribution of shape $1/2$. For $q\in K_{\mathcal A}\setminus0$ define
+\[
+M_q=\frac1N\sum_i\theta_1(\varphi_iq),\qquad Y_q=1-M_q,
+\]
+\nt{MY}so that $Y_q$ is $4/3$ times the fraction of sites with $\varphi_iq\ne0$. It follows that, jointly in $q$,
+\[
+N^{3/4}Y_q(t_1)\to\frac43\sum_{a\colon q_a\ne0}e^{-3s_a/5}\sum_{k\ne q_a}\frac{G_{ak}^2}2=c(q)
+\]
+in law. Let also $M_L=N^{-1}\sum_i\theta_2(\varphi_i|_L)$\nt{ML}. Since only $O(N^{1/4})$ sites are occupied at time $t_1$, $M_L(t_1)\to1$.
+
+\subsection{Two identities for one gate}
+\begin{lemma}\label{lem:ident}
+Let $\chi,\chi'\colon L\to\Pp$ and $(\tilde\chi,\tilde\chi')=S\circ(\chi,\chi')$ with $S$ uniform in $\Sp(4,2)$. If $\dim L=1$ and $\vartheta=\theta_1(\chi)$, $\vartheta'=\theta_1(\chi')$, then
+\begin{equation}\label{eq:id1}
+\E\bigl[\theta_1(\tilde\chi)+\theta_1(\tilde\chi')\bigr]=\tfrac25(\vartheta+\vartheta')+\tfrac65\vartheta\vartheta' .
+\end{equation}
+If $\dim L=2$, $\vartheta=\theta_2(\chi)$, $\vartheta'=\theta_2(\chi')$ and $\sigma(\chi)=\sum_{q\in L\setminus0}\theta_1(\chi q)$\nt{sigma}, then
+\begin{equation}\label{eq:id2}
+\E\bigl[\theta_2(\tilde\chi)+\theta_2(\tilde\chi')\bigr]=\tfrac1{10}(\vartheta+\vartheta')+\tfrac3{10}\bigl(\sigma(\chi)\,\vartheta'+\sigma(\chi')\,\vartheta\bigr).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For \eqref{eq:id1}: if $\chi=\chi'=0$, both sides equal $2$. Otherwise $(\tilde\chi,\tilde\chi')$ is uniform over the $15$ nonzero vectors of $\Pp^2$, of which $3$ have first component zero and $3$ have second component zero, and both sides equal $-2/15$.
+
+For \eqref{eq:id2}: $(\theta_2,\sigma)$ equals $(1,3)$, $(-\frac13,\frac13)$, $(\frac13,-1)$ in the ranks $0,1,2$. If the joint map $(\chi,\chi')$ vanishes the left side is $2$, and if it has rank one the left side is $-2/15$. If it has rank two, it is one of the maps which pull back the symplectic form of $\Pp^2$ to zero or not, according as $\omega_\chi+\omega_{\chi'}$ vanishes, where $\omega_\chi$, the pull-back under $\chi$, is nonzero exactly when $\chi$ has rank two. In the isotropic case the image is one of $15$ planes, on which the two components have rank $2,1,0$ with probabilities $\frac25,\frac35,0$ each, and the left side is $-2/15$; in the other case it is one of $20$ planes, with probabilities $\frac12,\frac9{20},\frac1{20}$, and the left side is $2/15$. Comparing with the right side for the pairs of ranks $(0,0)$, $(0,1)$, $(0,2)$, $(1,1)$ with equal and with different kernels, $(1,2)$ and $(2,2)$ gives \eqref{eq:id2}.
+\end{proof}
+
+A given pair of sites receives gates at rate $1/(N-1)$. Summing \eqref{eq:id1} and \eqref{eq:id2} over the pairs, the generator $\mathcal L$\nt{Lgen} of the gate dynamics satisfies
+\begin{align}
+\mathcal LY_q&=\tfrac35\,Y_q(1-Y_q)+O(Y_q/N),\label{eq:drift1}\\
+\mathcal LM_L&=-\tfrac3{10}\,M_L\sum_{q\in L\setminus0}Y_q+O(1/N).\label{eq:drift2}
+\end{align}
+
+\subsection{The deterministic phase}
+No seed is added after time $t_1$. We use the following fact: if $de=-\alpha e\,dt+dF$ on $[t_1,T]$ with $\alpha\ge0$ adapted and $e(t_1)=F(t_1)=0$, then $\lvert e(t)\rvert\le2\sup_{[t_1,t]}\lvert F\rvert$. Indeed $u=e-F$ solves $u'=-\alpha(u+F)$.
+
+Fix $q$, write $Y=Y_q$, and let $y$\nt{y} solve $y'=\frac35y(1-y)$, $y(t_1)=Y(t_1)=Y_1$. By \eqref{eq:drift1}, $v=e^{-3(t-t_1)/5}(Y-y)$ satisfies
+\[
+dv=-\tfrac35(Y+y)\,v\,dt+e^{-3(t-t_1)/5}\,(r\,dt+dm),\qquad\lvert r\rvert\le CY/N,
+\]
+where $m$ is the martingale part of $Y$, so the fact applies with $F=\int e^{-3(s-t_1)/5}(r\,ds+dm)$. Condition on the state at time $t_1$. By \eqref{eq:drift1}, $\E Y(s)\le2Y_1e^{3(s-t_1)/5}$ for $s\le T$ and large $N$. A gate changes $M_q$ only if it meets a site with $\varphi_iq\ne0$, and then by $O(1/N)$; hence $d\langle m\rangle\le(CY/N)\,ds$. Doob's inequality gives
+\[
+\sup_{[t_1,T]}\lvert F\rvert=O_{\PP}\bigl((Y_1/N)^{1/2}+Y_1(\ln N)/N\bigr)=O_{\PP}(N^{-7/8}),
+\]
+since $Y_1=O_{\PP}(N^{-3/4})$. Therefore $\sup_{[t_1,T]}\lvert Y-y\rvert\le2e^{3(T-t_1)/5}\sup\lvert F\rvert=O_{\PP}(N^{3/4}N^{-7/8})\to0$. Now $e^{3(T-t_1)/5}=N^{3/4}\lambda$ and $y(T)=Y_1N^{3/4}\lambda/(1-Y_1+Y_1N^{3/4}\lambda)$, so that $M_q(T)=1-Y_q(T)\to\rho_q$.
+
+For a two-dimensional $L$ let $\mu'=-\frac3{10}\mu\sum_{q\in L\setminus0}y_q$, $\mu(t_1)=M_L(t_1)$. By \eqref{eq:drift2} the difference $e=M_L-\mu$ satisfies $de=-\alpha e\,dt+dF$ with $\alpha=\frac3{10}\sum Y_q\ge0$ and
+\[
+dF=-\tfrac3{10}\,\mu\sum_{q\in L\setminus0}(Y_q-y_q)\,dt+O(1/N)\,dt+dm_L,
+\]
+where $m_L$ is the martingale part of $M_L$. Here $\int_{t_1}^T\lvert Y_q-y_q\rvert\,ds\le Ce^{3(T-t_1)/5}\sup\lvert F_q\rvert\to0$, with $F_q$ the process $F$ of the previous paragraph, and $\langle m_L\rangle_T=O((\ln N)/N)$. Hence $M_L(T)-\mu(T)\to0$. Since $\frac d{dt}\ln(1-y_q)=-\frac35y_q$,
+\[
+\mu(T)=M_L(t_1)\prod_{q\in L\setminus0}\Bigl(\frac{1-y_q(T)}{1-y_q(t_1)}\Bigr)^{1/2}\to\rho_L .
+\]
+
+\subsection{From averages over all sites to the readout qubits}
+\begin{proof}[End of the proof of \cref{prop:fixed}]
+The law of the configuration is invariant under permutations of the sites which fix the fixed seed sites. Hence for distinct $x_1,\dots,x_d$ outside these, and for any functions $\Theta_1,\dots,\Theta_d$ from the basis $\theta_q(\chi)=\theta_1(\chi q)$, $\theta_L(\chi)=\theta_2(\chi|_L)$, $1$,
+\[
+\E\prod_{k=1}^d\Theta_k(\varphi_{x_k}(T))=\E\prod_{k=1}^d\Bigl(\frac1N\sum_i\Theta_k(\varphi_i(T))\Bigr)+O(1/N)\to\E\prod_{k=1}^d\rho_{\Theta_k},
+\]
+where $\rho_{\Theta}$ is $\rho_q$, $\rho_L$ or $1$, the implied constant depends on $d$ and on the number of seeds, and the last expectation is over the $G_a$. By \cref{lem:poisson} the limit is $\E\prod_k\Theta_k(\varphi^\infty_{x_k})$. Since the products span the functions of the $d$ orbits, the joint law of the orbits converges.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:limit}]
+By \cref{lem:crit}, $I_t$ is the same function of $\Psi$ after any change $\varphi_x\mapsto g_x\circ\varphi_x$ with $g_x\in\Sp(2,2)$, so it depends only on the orbits. Fix $s_*$. The erasures before time $s_*$ are finitely many, their times do not depend on $N$, and their sites are uniform. Conditionally on them, \cref{prop:fixed} applies, and by \cref{lem:late} the later erasures can be ignored up to an error $\frac{10}3d\kappa\lambda e^{-3s_*/5}+o(1)$. In the limit object a seed with time $s$ has a nonzero column on $D$ with probability at most $\E\sum\Pi^x_{ak\beta}=\frac32d\lambda e^{-3s/5}$, so ignoring the seeds after $s_*$ costs at most $\frac52d\kappa\lambda e^{-3s_*/5}$ there. Letting $N\to\infty$ and then $s_*\to\infty$ gives the theorem.
+\end{proof}
+
+\section{Proof of the exact formula}\label{sec:exact}
+
+\begin{proof}[Proof of \cref{thm:exact}]
+Condition on $H$. The $\Pi^x_{ak\beta}$ of different seeds are then independent. Fix a subspace $W\subseteq\Pp^D$ of dimension $k$ and a seed with time $s$, and let $p_W(s)$ be the probability\nt{pW} that $u(\Psi^\infty_aq)=0$ for all $u\in W$ and $q\in\Pp$, where $\Psi^\infty_a$ is the block of columns of the seed. This is the probability that a bilinear form on $W\times\Pp$ vanishes, hence the average of $(-1)^{\sum_iu_i(\Psi^\infty_aq_i)}$ over all tensors $\sum_iu_i\otimes q_i\in W\otimes\Pp$. There is one tensor of rank $0$; there are $3$ of rank one for every $u\in W\setminus0$; and there are $6$ of rank two for every two-dimensional $L\subseteq W$. Now repeat the computation in the proof of \cref{lem:poisson}, with the average taken over $G_a$ for fixed $H$. The character of $u\otimes q$ has mean $(1+b_ue^{-3s/5})^{-1}$. The character of a tensor of rank two with first factors spanning $L$ has mean $\prod_{u\in L\setminus0}(1+b_ue^{-3s/5})^{-1/2}$. Indeed, for rank one the exponent is $\frac\lambda3e^{-3s/5}(\lvert G_a\rvert^2-G_{aq}^2)\sum_{x\colon u_x\ne0}(\lvert H_x\rvert^2-H_{xu_x}^2)$, and for rank two it is a sum of three terms $G_{ak}^2$, $k\in\Ps$, each with the coefficient belonging to one of the three nonzero elements of $L$. Therefore
+\[
+p_W(s)=4^{-k}\Bigl[1+3\sum_{u\in W\setminus0}\frac1{1+b_ue^{-3s/5}}+6\sum_{L\subseteq W}\prod_{u\in L\setminus0}(1+b_ue^{-3s/5})^{-1/2}\Bigr].
+\]
+The erasure seeds form a Poisson process of rate $\kappa$ in $s$, with independent marks. Hence the probability that all their columns are annihilated by $W$ is $\exp\bigl(-\kappa\int_0^\infty(1-p_W(s))\,ds\bigr)$. Substituting $v=e^{-3s/5}$, $ds=-\frac53dv/v$, and using $\int_0^1\bigl(1-\frac1{1+vb}\bigr)\frac{dv}v=\ln(1+b)$, one finds that this probability is $Z(W)$. A lost qubit has $s=0$ and $p_W(0)=z(W)$. So $\PP(U\supseteq W\mid H)=Z(W)z(W)^{\lvert Q\rvert}$, and \eqref{eq:mobius} is M\"obius inversion on the lattice of subspaces of $\F_2^{2d}$, where the M\"obius function of an interval of height $j$ is $(-1)^j2^{j(j-1)/2}$ (put $z=-1$ in the identity $\prod_{i<m}(1+2^iz)=\sum_j2^{j(j-1)/2}{m\brack j}_2z^j$).
+
+By \cref{lem:crit}, $I_\infty$ is the rank of the map $U\to\mathrm{Hom}(\Pp,\F_2)$, $u\mapsto u\circ\Delta^\infty$. Given $H$, the diary columns are independent of $U$. The probability that $u\circ\Delta^\infty=0$ for all $u\in U$ is $p_U(0)=z(U)$. For a given $q\in\Ps$ the probability that $u(\Delta^\infty q)=0$ for all $u\in U$ is the average of the characters $u\otimes q$, $u\in U$, which is $n(U)$. So the map has rank $0$ with probability $z(U)$, and for each of the three lines of $\mathrm{Hom}(\Pp,\F_2)$ it has that line as its image with probability $n(U)-z(U)$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{cor:one}]
+Here $U$ is $0$, one of the three lines $\{0,\alpha\}$, or $\Pp$. The formula for $Z(W)$ gives $Z(\{0,\alpha\})=Z_\alpha$ and $Z(\Pp)=Z_0$, so that $\PP(U=\Pp\mid H)=Z_0$ and $\PP(U=\{0,\alpha\}\mid H)=Z_\alpha-Z_0$. On a line, $z=\frac14(1+3w_\alpha)$ and $n=\frac12(1+w_\alpha)$, while $z(\Pp)=\frac1{16}(1+3\Sigma+6\Theta)$ and $n(\Pp)=\frac14(1+\Sigma)$. Insert this into \cref{thm:exact}.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{fig_noise.pdf}
+\caption{Probability of recovering something, $\PP(I_t>0)$, against $\tau=t-\frac53\ln N$, for one and two readout qubits. Lines: the limit law, computed from \cref{thm:exact} ($\kappa>0$) and \cref{thm:noiseless} ($\kappa=0$) by Monte Carlo integration over the Gaussians. Points: $16000$ circuits with $N=256$ (circles) and $4000$ circuits with $N=4096$ (crosses). All standard errors are below $0.006$.}
+\label{fig:noise}
+\end{figure}
+
+\section{Proofs of the consequences}\label{sec:cons}
+
+\begin{proof}[Proof of \cref{thm:noiseless}]
+The only seed is the diary. By \cref{lem:poisson}, conditionally on $G$ the $d$ maps $\varphi^\infty_x\colon\Pp\to\Pp$ are independent with the same law, and $I_\infty=\rank\Psi^\infty$. Averaging characters, the probability that $\varphi^\infty_xq=0$ is $\frac14(1+3\rho_q)$, and the probability that $\varphi^\infty_x=0$ is $\zeta$. Hence $\PP(\Psi^\infty q=0\mid G)=\bigl(\frac{1+3\rho_q}4\bigr)^d$ and $\PP(\Psi^\infty=0\mid G)=\zeta^d$, and inclusion and exclusion give the three formulas, since the three $q$ play the same role after averaging over $G$.
+
+For the monotonicity, write $n_k=\frac14(1+3\rho_k)$ and $F=1-\sum_kn_k^d+2\zeta^d$, so that $p_d=\E F$. With $h_k=\frac23G_k^2$ we have $\rho_X^{-1}=1+\lambda(h_Y+h_Z)$, and cyclically, from which $\rho_Y\rho_Z\le\rho_X$. Therefore
+\[
+\frac{\partial F}{\partial\rho_X}=-\frac{3d}4n_X^{d-1}+\frac{3d}8\zeta^{d-1}\Bigl(1+\sqrt{\rho_Y\rho_Z/\rho_X}\Bigr)\le\frac{3d}4\bigl(\zeta^{d-1}-n_X^{d-1}\bigr)\le0,
+\]
+because $\zeta=\PP(\varphi=0)\le\PP(\varphi q_X=0)=n_X$. Every $\rho_k$ decreases strictly from $1$ to $0$ as $\tau$ goes from $-\infty$ to $\infty$, and when $0<\rho_k<1$ the derivative is negative: for $d\ge2$ because $\zeta<n_X$, and for $d=1$ because $\rho_Y\rho_Z<\rho_X$. So $p_d$ increases, from $1-3+2=0$ to $1-3\cdot4^{-d}+2\cdot16^{-d}$.
+
+For the rate, expand $F$ around $\rho=0$. The linear term has expectation $-9d\bigl(4^{-d}-2\cdot16^{-d}\bigr)\E\rho_X$, and the remaining terms are bounded by a constant times $\sum_k\rho_k^2+\sqrt{\rho_X\rho_Y\rho_Z}$. Both have expectation $O(e^{-3\tau/5})$: for the squares this is a one-dimensional integral, and for the product, two of the three $\rho_k$ are at most $\bigl(1+\tfrac23\lambda\max_kG_k^2\bigr)^{-1}$. Finally $G_Y^2+G_Z^2=2\xi$ with $\xi$ exponential of mean one, so $\E\rho_X=\E\,(1+\frac43\lambda\xi)^{-1}\sim\frac{\ln\lambda}{4\lambda/3}=\frac9{20}\tau e^{-3\tau/5}$.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.78\textwidth]{fig_collapse.pdf}
+\caption{No noise: the probability of recovering the whole qubit, $\PP(I_t=2)$. Lines: $p_d(\tau)$ of \cref{thm:noiseless}. Dashed: the same expression with every $G_k^2$ replaced by its mean $1$. Points: the circuits of \cref{fig:noise} with $\kappa=0$.}
+\label{fig:collapse}
+\end{figure}
+
+\begin{proof}[Proof of \cref{thm:strong}]
+Parts (a) and (c) are first moment bounds: recovering anything needs a functional which kills every erasure column but not the diary columns, and recovering the whole qubit needs two meetings of the diary. For (b) we show that the main contribution comes from exactly one such meeting, at a place which no erasure reaches.
+
+(a) If $I_\infty>0$, there is $u\in U$ with $u\circ\Delta^\infty\ne0$. For a given $u\ne0$ we have $\PP(u\in U\mid H)=(1+b_u)^{-5\kappa/4}$ and, independently, $\PP(u\circ\Delta^\infty\ne0\mid H)=1-\frac14(1+3w_u)=\frac34\,b_u/(1+b_u)$. The union bound gives $p_\kappa\le B_\kappa$. The maximum of $b(1+b)^{-1-r}$ over $b\ge0$, attained at $b=1/r$, is $r^{-1}(1+1/r)^{-1-r}\le1/(er)$; take $r=5\kappa/4$. As $\tau\to\pm\infty$ each $b_u$ tends to $0$ or to $\infty$, and in both cases the summand of $B_\kappa$ tends to $0$ boundedly.
+
+(c) Put $\lvert H\rvert^2=\sum_{x\in D}\lvert H_x\rvert^2$. If $I_\infty=2$, then $\Delta^\infty$ has rank two, so at least two meetings involve the diary. Given $G$ and $H$, their number is Poisson with mean $\mu=\frac\lambda6\lvert G_0\rvert^2\lvert H\rvert^2$, and it is at least two with probability at most $\mu^2/2$. Here $\lvert G_0\rvert^2$ and $\lvert H\rvert^2$ are chi-square variables with $3$ and $3d$ degrees of freedom, whence $\E\,\mu^2/2=\frac58d(3d+2)\lambda^2$.
+
+(b) Write $\Lambda=\kappa\lambda$. We first show that $\kappa p_\kappa=d\,f(\Lambda)+O(1/\kappa)$ uniformly for $\Lambda$ in a bounded interval $(0,\Lambda_1]$. All errors below are bounded by polynomials in $\lvert H\rvert$, which have finite expectation. A seed with time $s$ has on average $O(\lambda e^{-3s/5})$ meetings. By (c), the diary has two or more with probability $O(\lambda^2)$. The probability that some erasure has two or more meetings is $O\bigl(\kappa\lambda^2\lvert H\rvert^4\bigr)=O(\lvert H\rvert^4\Lambda^2/\kappa)$, given $H$. Call an erasure with exactly one meeting, at $(x,\beta)$ with some $k$, an erasure of type $(x,\beta)$; its block of columns spans the line generated by $\beta$ at $x$. The numbers of erasures of the various types are independent Poisson variables given $H$, and their means are
+\[
+r_{x\beta}+O(\lvert H\rvert^4\Lambda^2/\kappa),\qquad r_{x\beta}=\kappa\int_0^\infty\frac\lambda6e^{-3s/5}\,\E\lvert G\rvert^2\,H_{x\beta}^2\,ds=\frac{5\Lambda}6H_{x\beta}^2 .
+\]
+\nt{rx}
+When the diary has exactly one meeting, at $(x,\beta)$, one has $I_\infty>0$ exactly when $\beta$ at $x$ does not belong to $V^\infty$. If no erasure has two meetings, this is the case when $\beta$ is not seen at $x$ by an erasure and the two other labels are not both seen there. Writing $\beta_1,\beta_2$ for the two other labels, the probability is, up to the errors above,
+\[
+e^{-r_{x\beta}-r_{x\beta_1}}+e^{-r_{x\beta}-r_{x\beta_2}}-e^{-r_{x\beta}-r_{x\beta_1}-r_{x\beta_2}} .
+\]
+For a given pair $(x,\beta)$, the probability that the diary has exactly one meeting, placed there, is $\frac\lambda6\lvert G_0\rvert^2H_{x\beta}^2+O(\lambda^2\lvert G_0\rvert^4\lvert H\rvert^4)$, and the first term has mean $\frac\lambda2H_{x\beta}^2$ over $G_0$. Put $\nu=5\Lambda/6$\nt{nu}. For a standard Gaussian $h$ one has $\E\,e^{-\nu h^2}=(1+2\nu)^{-1/2}$ and $\E\,h^2e^{-\nu h^2}=(1+2\nu)^{-3/2}$. Summation over the $3d$ pairs $(x,\beta)$ gives
+\[
+p_\kappa=\frac{3d\lambda}2\Bigl(2(1+2\nu)^{-2}-(1+2\nu)^{-5/2}\Bigr)+O(\lambda/\kappa),
+\]
+which is the claim, because the probability of two or more meetings of the diary is $O(\lambda^2)=O(\Lambda\lambda/\kappa)$ and the other errors are no larger.
+
+It remains to show that both $\kappa p_\kappa$ and $f(\Lambda)$ are small, for all large $\kappa$, when $\Lambda$ is small or large. For small $\Lambda$, $p_\kappa$ is at most the probability that the diary has a meeting, which is at most $\E\mu=\frac32d\lambda$; so $\kappa p_\kappa\le\frac32d\Lambda$, while $f(\Lambda)\le3\Lambda$. For large $\Lambda$ use $B_\kappa$. Write $b_u=\frac{2\Lambda}{3\kappa}h_u$, where $h_u$ is chi-square with $2n_u$ degrees of freedom\nt{h}, $n_u$ being the number of $x$ with $u_x\ne0$. On $\{b_u\le1\}$ we have $1+b_u\ge2^{b_u}$, hence $\kappa b_u(1+b_u)^{-1-5\kappa/4}\le\frac23\Lambda h_ue^{-c_1\Lambda h_u}$ with $c_1=\frac56\ln2$, and $\E\,h_ue^{-c_1\Lambda h_u}=2n_u(1+2c_1\Lambda)^{-n_u-1}$. On $\{b_u>1\}$ the summand $b_u(1+b_u)^{-1-5\kappa/4}$ is at most $2^{-5\kappa/4}$. Hence $\kappa B_\kappa(\tau)$ is arbitrarily small if $\Lambda$ and $\kappa$ are large, and so is $f(\Lambda)$. This proves (b).
+\end{proof}
+
+For the statements after \cref{thm:strong}: with $r=(1+5\Lambda/3)^{1/2}$ one has $f=\frac9{10}\bigl(2r^{-2}-2r^{-4}-r^{-3}+r^{-5}\bigr)$, and $df/dr=0$ becomes $4r^3-3r^2-8r+5=0$; the left side decreases and then increases on $(1,\infty)$, is negative at $r=1$ and tends to $\infty$, so it has one root there. Positivity of $p_\kappa$ holds because, given $H$, with positive probability no erasure has a meeting and, independently, the diary has one. Continuity follows from \cref{thm:exact}.
+
+\begin{proof}[Proof of \cref{thm:threshold}]
+Before the window the diary has not reached $D$. Later on, the erasures made just after time $t-T_0$ already fill all of $\mathsf P^D$ with their columns, so that the diary adds nothing.
+
+Fix $\ell>0$\nt{ell} and put $T_0=\frac53\ln N-\ell$. If $t\le T_0$, then $I_t>0$ requires that $\Delta\ne0$. By the first moment bound used in \cref{lem:late}, now for a seed at site $0$ and a site $x\ne0$, this has probability at most $\frac{2d}{N-1}e^{\frac35T_0\frac N{N-1}}=2de^{-3\ell/5}(1+o(1))$.
+
+Let $t>T_0$, put $s_0=t-T_0$ and fix an integer $J$. Since $N\gamma_N\to\infty$, with probability tending to one, uniformly in $t$, there are at least $J$ erasures in $[s_0,s_0+1]$; take the first $J$ of them and let $V_J$ be the space spanned by their columns\nt{VJ}. By \cref{lem:crit} and monotonicity, $I_t>0$ implies $V_J\ne\Pp^D$. The columns of these seeds depend only on the later gates, so by invariance under time shifts they have the law of the columns of $J$ seeds with times in $[0,1]$ and uniform sites, read at time $T_0$. By \cref{prop:fixed}, which applies uniformly over the times by compactness, and with $\lambda=e^{-3\ell/5}$, the probability that $V_J\ne\Pp^D$ is asymptotically at most
+\[
+\sum_{u\in\Pp^D\setminus0}\sup_{s'\in[0,1]^J}\E\prod_{i=1}^Jp_{\{0,u\}}(s'_i),\qquad p_{\{0,u\}}(s)=\frac14\Bigl(1+\frac3{1+b_ue^{-3s/5}}\Bigr),
+\]
+the expectation being over $H$; here we used the computation of $p_W(s)$ in the proof of \cref{thm:exact}. Each factor is at most $p_{\{0,u\}}(1)$, which is less than one almost surely. Hence the bound tends to $0$ as $J\to\infty$. Consequently $\limsup_N\sup_{t>T_0}\PP(I_t>0)=0$ and $\limsup_N\sup_{t\ge0}\PP(I_t>0)\le2de^{-3\ell/5}$. Let $\ell\to\infty$.
+
+For depolarizing noise, let $R$ be the record of the times and places at which qubits were reset. The depolarized state is the average over $R$ of the erased ones. Since $R$ is independent of $A$, $I(A;ED)\le I(A;EDR)=\E_R\,I_t\le2\,\E_R\mathbf 1_{I_t>0}$.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{fig_best.pdf}
+\caption{The best time to decode, $d=1$. Left: the largest value over $\tau$ of $p_\kappa(\tau)$, computed from \cref{cor:one} with $2\cdot10^4$ samples of $H$, and the asymptote $f(\Lambda_*)/\kappa$ of \cref{thm:strong}. Right: the time, on a grid of step $1/4$, at which it is attained.}
+\label{fig:best}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{fig_strong.pdf}
+\caption{Strong noise, $d=1$. Left: $\kappa\,p_\kappa(\tau)$ against $\Lambda=\kappa e^{3\tau/5}$, computed from \cref{cor:one} with $10^6$ samples of $H$, and the limit $f(\Lambda)$ of \cref{thm:strong}. Right: $\kappa\,\PP(I_\infty=2)$, which tends to $0$.}
+\label{fig:strong}
+\end{figure}
+
+\section{Numerical checks}\label{sec:num}
+
+The circuits were simulated by following the maps $\varphi_x$ with gates drawn from $\Sp(4,2)$, and $I_t$ was computed from \cref{lem:crit} on disjoint choices of $D$ in each circuit. The identities of \cref{lem:ident} were checked in exact arithmetic over all elements of $\Sp(4,2)$ and all pairs of maps. The limit law was integrated over $H$ by Monte Carlo, with $2\cdot10^5$ samples for $d=1$ and $3\cdot10^4$ for $d=2$ at positive $\kappa$; the standard errors are below $0.001$.
+
+For $\kappa\in\{0,\frac14,1\}$, $d\in\{1,2\}$ and the integers $\tau\in[-4,10]$, the three probabilities $\PP(I_t=j)$ were measured in $16000$ circuits with $N=256$ and in $4000$ circuits with $N=4096$, averaging in each circuit over up to $64$ disjoint sets $D$. With $N=4096$ they differ from the limit law by at most $0.006$, which is at most $2.4$ standard errors. With $N=256$ the differences reach $0.009$, up to $8$ standard errors, and show the size of the finite-$N$ correction. At fixed times (\cref{fig:time}) the largest difference from \cref{thm:time} is $0.0073$, or $2.2$ standard errors. For strong noise (\cref{fig:strong}), the largest value of $\lvert\kappa p_\kappa-f(\Lambda)\rvert$ over $33$ values of $\Lambda\in[0.05,20]$ is $0.074$, $0.022$, $0.0060$ and $0.0017$ for $\kappa=1,4,16,64$ and $d=1$.
+
+\section{Open problems}\label{sec:open}
+
+\begin{enumerate}
+\item Depolarizing noise inside the window. When the places of the errors are not recorded, the state is a mixture of stabilizer states and the proof stops at its first step, \cref{lem:crit}. The record gives only the upper bound $\E\,I(A;ED)\le\E\,I_t$. What is the limit of $\E\,I(A;ED)$, and does it vanish at some finite $N\gamma$?
+\item A rate of convergence in \cref{thm:limit}. The proof cuts the evolution at a time $t_1$. The coupling with the branching process costs $O(N^{-1/2})$ before $t_1$, and the fluctuation after $t_1$ is only bounded by a quantity of order $N^{-1/8}$. The proof stops at these two estimates and cannot give a better power. Is the error $O(1/N)$?
+\item Other gate sets. For Haar random two-qubit gates the weights of operators obey similar first moment dynamics, but the proof stops at \cref{lem:crit}, which uses that the state is a stabilizer state. What is the limit law of the mutual information, or of the decoding fidelity?
+\item Layered circuits, in which a random matching of gates acts in each step. The identities of \cref{lem:ident} still apply to each gate. The proof stops at \cref{lem:branch} and at the fluid equations, which do not cover layers, because they use gates arriving one at a time: in a layer about $N/2$ gates act at once, the branching phase is a process in discrete time, and the two phases must be matched anew. One may expect the squared Gaussians to be replaced by other limit variables; which?
+\item The joint limit. \cref{thm:strong} concerns $N\to\infty$ followed by $\kappa\to\infty$. The proof of \cref{thm:threshold} covers $N\gamma_N\to\infty$, but it passes through compactness in the number of erasures. It stops there, because compactness gives no rate and so the two limits cannot be joined. For which sequences $\kappa_N\to\infty$ is $\max_t\PP(I_t>0)$ asymptotic to $d\,f(\Lambda_*)/\kappa_N$?
+\end{enumerate}
+
+\section*{Data and code availability}
+No external data were used. The figures and numerical values are computed from the formulas of the paper and from simulations of the circuit. The programs for them, their output, the source files and the compiled paper are at
+\url{https://github.com/yspennstate/hayden-preskill-random-clifford}. The research methodology is documented at
+\url{https://github.com/yspennstate/math-brain-public}, and the Math Brain research atlas is at
+\url{https://yspennstate.github.io/math-brain/}.
+
+\section*{Acknowledgments}
+The author acknowledges the Math Brain~\cite{MathBrain,MathBrainPaper} and Brain Framework~\cite{BrainFramework}
+research infrastructure used during this study.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation programme (grant agreement No.~101041711), by the Simons Foundation as part of the
+Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant 4101/25), and by Axia
+through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital. Convex Nexus Capital is included in the funding declaration above.
+
+\clearpage
+\section*{Declaration of generative AI and AI-assisted technologies}
+\nt{ai}This paper is part of a broader research project on AI proving problems. Claude agents (Claude Sonnet 5.6, Anthropic) found the statements and proofs in this paper, wrote and ran the programs for the simulations and numerical integrations, produced the figures and wrote the manuscript. Another Claude agent checked the rank criterion, the limit law and a first proof of the threshold theorem, and compared the limit law with circuits using its own programs. A further Claude agent checked the proofs in the manuscript, tested part~(b) of \cref{thm:strong} and \cref{thm:threshold} with a separate program, and compared the statements taken from \cite{Yoshida,DHB,Ware,Dowling} with those papers. No proof assistant was used, and no independent check by a person is claimed. The author directed the work. The author takes full responsibility for the mathematical claims, citations and any remaining errors.
+
+\begin{thebibliography}{99}
+
+\bibitem{BK} N. Bao and Y. Kikuchi, \emph{Hayden--Preskill decoding from noisy Hawking radiation}, J. High Energy Phys. \textbf{2021}, no. 2, 017; \href{https://arxiv.org/abs/2009.13493}{arXiv:2009.13493}.
+
+\bibitem{BHKK} A. D. Barbour, K. Hamza, H. Kaspi and F. Klebaner, \emph{Escape from the boundary in Markov population processes}, \href{https://arxiv.org/abs/1312.5788}{arXiv:1312.5788} (2013).
+
+\bibitem{BF} W. Brown and O. Fawzi, \emph{Scrambling speed of random quantum circuits}, \href{https://arxiv.org/abs/1210.6644}{arXiv:1210.6644} (2012).
+
+\bibitem{DHB} A. M. Dalzell, N. Hunter-Jones and F. G. S. L. Brand\~ao, \emph{Random quantum circuits anticoncentrate in log depth}, PRX Quantum \textbf{3} (2022), 010333; \href{https://arxiv.org/abs/2011.12277}{arXiv:2011.12277}.
+
+\bibitem{Dowling} N. Dowling, X. Turkeshi, J. De Nardis and G. Lami, \emph{Noise-induced simulability transition from operator scrambling}, \href{https://arxiv.org/abs/2605.18943}{arXiv:2605.18943} (2026).
+
+\bibitem{FCYBC} D. Fattal, T. S. Cubitt, Y. Yamamoto, S. Bravyi and I. L. Chuang, \emph{Entanglement in the stabilizer formalism}, \href{https://arxiv.org/abs/quant-ph/0406168}{arXiv:quant-ph/0406168} (2004).
+
+\bibitem{HP} P. Hayden and J. Preskill, \emph{Black holes as mirrors: quantum information in random subsystems}, J. High Energy Phys. \textbf{2007}, no. 9, 120; \href{https://arxiv.org/abs/0708.4025}{arXiv:0708.4025}.
+
+\bibitem{LSHOH} N. Lashkari, D. Stanford, M. Hastings, T. Osborne and P. Hayden, \emph{Towards the fast scrambling conjecture}, J. High Energy Phys. \textbf{2013}, no. 4, 022; \href{https://arxiv.org/abs/1111.6580}{arXiv:1111.6580}.
+
+\bibitem{QS} X.-L. Qi and A. Streicher, \emph{Quantum epidemiology: operator growth, thermal effects, and SYK}, J. High Energy Phys. \textbf{2019}, no. 8, 012; \href{https://arxiv.org/abs/1810.11958}{arXiv:1810.11958}.
+
+\bibitem{SS} Y. Sekino and L. Susskind, \emph{Fast scramblers}, J. High Energy Phys. \textbf{2008}, no. 10, 065; \href{https://arxiv.org/abs/0808.2096}{arXiv:0808.2096}.
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026, \url{https://github.com/yspennstate/brain-framework-public}.
+
+\bibitem{MathBrain} Y.~Shmalo, \emph{Math Brain}, public software repository, 2026, \url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, preprint, 2026, \href{https://doi.org/10.5281/zenodo.24156239}{doi:10.5281/zenodo.24156239}.
+
+\bibitem{Ware} B. Ware, A. Deshpande, D. Hangleiter, P. Niroula, B. Fefferman, A. V. Gorshkov and M. J. Gullans, \emph{A sharp phase transition in linear cross-entropy benchmarking}, \href{https://arxiv.org/abs/2305.04954}{arXiv:2305.04954} (2023).
+
+\bibitem{WKMA} Z. Weinstein, S. P. Kelly, J. Marino and E. Altman, \emph{Scrambling transition in a radiative random unitary circuit}, Phys. Rev. Lett. \textbf{131} (2023), 220404; \href{https://arxiv.org/abs/2210.14242}{arXiv:2210.14242}.
+
+\bibitem{Xu} S. Xu, \emph{Dynamics of operator size distribution in $q$-local quantum Brownian SYK and spin models}, J. Phys. A \textbf{58} (2025), 045301; \href{https://arxiv.org/abs/2408.11737}{arXiv:2408.11737}.
+
+\bibitem{Yoshida} B. Yoshida, \emph{Recovery algorithms for Clifford Hayden--Preskill problem}, \href{https://arxiv.org/abs/2106.15628}{arXiv:2106.15628} (2021).
+
+\bibitem{YK} B. Yoshida and A. Kitaev, \emph{Efficient decoding for the Hayden--Preskill protocol}, \href{https://arxiv.org/abs/1710.03363}{arXiv:1710.03363} (2017).
+
+\bibitem{YY} B. Yoshida and N. Y. Yao, \emph{Disentangling scrambling and decoherence via quantum teleportation}, Phys. Rev. X \textbf{9} (2019), 011006; \href{https://arxiv.org/abs/1803.10772}{arXiv:1803.10772}.
+
+\bibitem{ZZY} S. Zhou, P. Zhang and Z. Yu, \emph{Environment-induced transitions in many-body quantum teleportation}, \href{https://arxiv.org/abs/2406.02277}{arXiv:2406.02277} (2024).
+
+\end{thebibliography}
+
+\clearpage
+\input{notation.tex}
+
+\end{document}

@@ -1,0 +1,4 @@
+strong kappa 1.0 max kappa P 0.22838121726917815
+strong kappa 4.0 max kappa P 0.27744113793193037
+strong kappa 16.0 max kappa P 0.2916620774020906
+strong kappa 64.0 max kappa P 0.2950914843272514
