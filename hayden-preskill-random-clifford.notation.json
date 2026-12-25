@@ -1,0 +1,1029 @@
+{
+  "labels": {
+    "nt:A": [
+      "2.1",
+      "3",
+      "section*.2"
+    ],
+    "nt:Aset": [
+      "4.2",
+      "9",
+      "section*.51"
+    ],
+    "nt:B": [
+      "2.5",
+      "6",
+      "section*.40"
+    ],
+    "nt:C": [
+      "3",
+      "7",
+      "section*.49"
+    ],
+    "nt:D": [
+      "2.1",
+      "3",
+      "section*.7"
+    ],
+    "nt:Delta": [
+      "2.2",
+      "3",
+      "section*.19"
+    ],
+    "nt:E": [
+      "2.1",
+      "3",
+      "section*.6"
+    ],
+    "nt:Fmono": [
+      "6",
+      "13",
+      "section*.66"
+    ],
+    "nt:Fproc": [
+      "4.4",
+      "10",
+      "section*.62"
+    ],
+    "nt:G": [
+      "2.3",
+      "4",
+      "section*.24"
+    ],
+    "nt:H": [
+      "2.3",
+      "4",
+      "section*.25"
+    ],
+    "nt:I": [
+      "2.1",
+      "3",
+      "section*.9"
+    ],
+    "nt:Iinf": [
+      "2.3",
+      "4",
+      "section*.28"
+    ],
+    "nt:Jint": [
+      "6",
+      "14",
+      "section*.75"
+    ],
+    "nt:K": [
+      "2.2",
+      "3",
+      "section*.15"
+    ],
+    "nt:Kk": [
+      "3.1",
+      "7",
+      "section*.46"
+    ],
+    "nt:Lgen": [
+      "4.3",
+      "10",
+      "section*.61"
+    ],
+    "nt:M": [
+      "3",
+      "7",
+      "section*.48"
+    ],
+    "nt:ML": [
+      "4.2",
+      "10",
+      "section*.58"
+    ],
+    "nt:MY": [
+      "4.2",
+      "9",
+      "section*.57"
+    ],
+    "nt:N": [
+      "2.1",
+      "3",
+      "section*.1"
+    ],
+    "nt:P": [
+      "2.2",
+      "3",
+      "section*.10"
+    ],
+    "nt:Pi": [
+      "2.3",
+      "4",
+      "section*.26"
+    ],
+    "nt:Psi": [
+      "2.2",
+      "3",
+      "section*.18"
+    ],
+    "nt:Q": [
+      "2.1",
+      "3",
+      "section*.5"
+    ],
+    "nt:Rrec": [
+      "6",
+      "15",
+      "section*.77"
+    ],
+    "nt:Rset": [
+      "3",
+      "7",
+      "section*.45"
+    ],
+    "nt:S": [
+      "2.2",
+      "3",
+      "section*.17"
+    ],
+    "nt:Sp": [
+      "2.2",
+      "3",
+      "section*.12"
+    ],
+    "nt:T": [
+      "4.2",
+      "9",
+      "section*.56"
+    ],
+    "nt:U": [
+      "2.3",
+      "4",
+      "section*.34"
+    ],
+    "nt:V": [
+      "2.2",
+      "3",
+      "section*.20"
+    ],
+    "nt:VJ": [
+      "6",
+      "14",
+      "section*.76"
+    ],
+    "nt:W": [
+      "2.4",
+      "4",
+      "section*.32"
+    ],
+    "nt:Xc": [
+      "3",
+      "7",
+      "section*.44"
+    ],
+    "nt:Zz": [
+      "2.4",
+      "4",
+      "section*.33"
+    ],
+    "nt:a": [
+      "2.2",
+      "3",
+      "section*.14"
+    ],
+    "nt:as": [
+      "2.5",
+      "6",
+      "section*.41"
+    ],
+    "nt:b": [
+      "2.4",
+      "4",
+      "section*.31"
+    ],
+    "nt:c": [
+      "4.2",
+      "9",
+      "section*.52"
+    ],
+    "nt:chi": [
+      "4.2",
+      "9",
+      "section*.53"
+    ],
+    "nt:delta": [
+      "2.8",
+      "6",
+      "section*.42"
+    ],
+    "nt:ell": [
+      "6",
+      "14",
+      "section*.73"
+    ],
+    "nt:eps": [
+      "2.8",
+      "6",
+      "section*.43"
+    ],
+    "nt:f": [
+      "2.5",
+      "5",
+      "section*.39"
+    ],
+    "nt:gamma": [
+      "2.1",
+      "3",
+      "section*.3"
+    ],
+    "nt:h": [
+      "6",
+      "14",
+      "section*.72"
+    ],
+    "nt:hk": [
+      "6",
+      "13",
+      "section*.67"
+    ],
+    "nt:ia": [
+      "2.2",
+      "3",
+      "section*.13"
+    ],
+    "nt:kappa": [
+      "2.1",
+      "3",
+      "section*.4"
+    ],
+    "nt:lambda": [
+      "2.3",
+      "4",
+      "section*.22"
+    ],
+    "nt:m": [
+      "3",
+      "7",
+      "section*.47"
+    ],
+    "nt:mufluid": [
+      "4.4",
+      "11",
+      "section*.64"
+    ],
+    "nt:mupoi": [
+      "6",
+      "13",
+      "section*.69"
+    ],
+    "nt:nu": [
+      "6",
+      "14",
+      "section*.71"
+    ],
+    "nt:omega": [
+      "2.2",
+      "3",
+      "section*.11"
+    ],
+    "nt:one": [
+      "2.4",
+      "5",
+      "section*.35"
+    ],
+    "nt:p": [
+      "2.5",
+      "5",
+      "section*.37"
+    ],
+    "nt:pW": [
+      "5",
+      "11",
+      "section*.65"
+    ],
+    "nt:phi": [
+      "2.2",
+      "3",
+      "section*.16"
+    ],
+    "nt:phiinf": [
+      "2.3",
+      "4",
+      "section*.27"
+    ],
+    "nt:pk": [
+      "2.5",
+      "5",
+      "section*.38"
+    ],
+    "nt:rank": [
+      "2.1",
+      "3",
+      "section*.21"
+    ],
+    "nt:rho": [
+      "2.5",
+      "5",
+      "section*.36"
+    ],
+    "nt:rx": [
+      "6",
+      "14",
+      "section*.70"
+    ],
+    "nt:s": [
+      "2.3",
+      "4",
+      "section*.23"
+    ],
+    "nt:sigma": [
+      "4.4",
+      "10",
+      "section*.60"
+    ],
+    "nt:sptwo": [
+      "4.2",
+      "9",
+      "section*.55"
+    ],
+    "nt:sstar": [
+      "4.1",
+      "8",
+      "section*.50"
+    ],
+    "nt:szero": [
+      "6",
+      "14",
+      "section*.74"
+    ],
+    "nt:tau": [
+      "2.2",
+      "4",
+      "section*.29"
+    ],
+    "nt:theta": [
+      "4.2",
+      "9",
+      "section*.54"
+    ],
+    "nt:u": [
+      "2.4",
+      "4",
+      "section*.30"
+    ],
+    "nt:vartheta": [
+      "4.4",
+      "10",
+      "section*.59"
+    ],
+    "nt:xi": [
+      "6",
+      "13",
+      "section*.68"
+    ],
+    "nt:y": [
+      "4.4",
+      "10",
+      "section*.63"
+    ],
+    "sec:branch": [
+      "3",
+      "6",
+      "section.3"
+    ],
+    "sec:cons": [
+      "6",
+      "12",
+      "section.6"
+    ],
+    "sec:exact": [
+      "5",
+      "11",
+      "section.5"
+    ],
+    "sec:limit": [
+      "4",
+      "8",
+      "section.4"
+    ],
+    "sec:model": [
+      "2",
+      "3",
+      "section.2"
+    ]
+  },
+  "pdf": "d2ca66830a6fcb7e3a2f3a59ed4e0cfb496e7c99adffb070b47498834f687773",
+  "review": {
+    "items": {
+      "62:nt:ai": {
+        "reason": "anchor marks the declaration paragraph, not any notation",
+        "row": 0
+      },
+      "62:nt:d": {
+        "reason": "second anchor of the readout qubit row above",
+        "row": 8
+      },
+      "64:G@sec:model": {
+        "reason": "the forward Gaussians of this row, or their squares",
+        "row": 11
+      },
+      "64:H@sec:model": {
+        "reason": "the backward Gaussians of this row, or their squares",
+        "row": 12
+      },
+      "64:Y@sec:limit": {
+        "reason": "value of the column variable listed in this row",
+        "row": 27
+      },
+      "64:\\Ps@sec:model": {
+        "reason": "element or set of labels from the Pauli label set",
+        "row": 33
+      },
+      "64:\\lvert@sec:cons": {
+        "reason": "plain Euclidean norm of the vectors written in this sentence",
+        "row": 0
+      },
+      "64:\\mu'@sec:limit": {
+        "reason": "derived version of the quantity listed in this row",
+        "row": 63
+      },
+      "66:\\Delta^\\infty@sec:model": {
+        "reason": "infinite time limit of the matrix listed in this row",
+        "row": 60
+      },
+      "66:b_\\alpha@sec:model": {
+        "reason": "components of the parameters listed in this row",
+        "row": 4
+      },
+      "70:F_q": {
+        "reason": "the drift noise of this row, one component",
+        "row": 16
+      },
+      "70:G_0": {
+        "reason": "the forward Gaussians of this row, or their squares",
+        "row": 11
+      },
+      "70:G_Y^2": {
+        "reason": "the forward Gaussians of this row, or their squares",
+        "row": 11
+      },
+      "70:G_Z^2": {
+        "reason": "the forward Gaussians of this row, or their squares",
+        "row": 11
+      },
+      "70:G_k^2": {
+        "reason": "the forward Gaussians of this row, or their squares",
+        "row": 11
+      },
+      "70:G_{ak}^2": {
+        "reason": "the forward Gaussians of this row, or their squares",
+        "row": 11
+      },
+      "70:H_{x\\beta}^2": {
+        "reason": "the backward Gaussians of this row, or their squares",
+        "row": 12
+      },
+      "70:H_{xu_x}^2": {
+        "reason": "the backward Gaussians of this row, or their squares",
+        "row": 12
+      },
+      "70:I": {
+        "reason": "the mutual information listed in this table row",
+        "row": 14
+      },
+      "70:K_{ak}": {
+        "reason": "the immigration counts of this row and their generating function",
+        "row": 23
+      },
+      "70:L": {
+        "reason": "two dimensional subspace on which the maps are defined",
+        "row": 58
+      },
+      "70:N^{-1/2}": {
+        "reason": "plain order of magnitude inside an error term",
+        "row": 0
+      },
+      "70:N^{-7/8}": {
+        "reason": "plain order of magnitude inside an error term",
+        "row": 0
+      },
+      "70:N^{1/4}": {
+        "reason": "plain order of magnitude inside an error term",
+        "row": 0
+      },
+      "70:N^{3/4}": {
+        "reason": "plain order of magnitude inside an error term",
+        "row": 0
+      },
+      "70:O": {
+        "reason": "standard notation for operators, distributions and number sets",
+        "row": 0
+      },
+      "70:O_\\PP": {
+        "reason": "plain order of magnitude inside an error term",
+        "row": 0
+      },
+      "70:V^\\infty": {
+        "reason": "infinite time limit of the space listed here",
+        "row": 53
+      },
+      "70:W'": {
+        "reason": "a larger set of erasures in the same sum",
+        "row": 21
+      },
+      "70:X": {
+        "reason": "element or set of labels from the Pauli label set",
+        "row": 33
+      },
+      "70:Y_1": {
+        "reason": "value of the column variable listed in this row",
+        "row": 27
+      },
+      "70:\\E": {
+        "reason": "standard notation for operators, distributions and number sets",
+        "row": 0
+      },
+      "70:\\E_R": {
+        "reason": "average over the record of depolarizations in this row",
+        "row": 41
+      },
+      "70:\\F_2": {
+        "reason": "standard notation for operators, distributions and number sets",
+        "row": 0
+      },
+      "70:\\F_2^2": {
+        "reason": "standard notation for operators, distributions and number sets",
+        "row": 0
+      },
+      "70:\\F_2^4": {
+        "reason": "standard notation for operators, distributions and number sets",
+        "row": 0
+      },
+      "70:\\F_2^{2d}": {
+        "reason": "standard notation for operators, distributions and number sets",
+        "row": 0
+      },
+      "70:\\Lambda^2": {
+        "reason": "power of the rescaled rate listed in this row",
+        "row": 69
+      },
+      "70:\\PP": {
+        "reason": "standard notation for operators, distributions and number sets",
+        "row": 0
+      },
+      "70:\\Pi": {
+        "reason": "the Poisson count of this row in abbreviated form",
+        "row": 72
+      },
+      "70:\\Pp": {
+        "reason": "element or set of labels from the Pauli label set",
+        "row": 33
+      },
+      "70:\\Pp^2": {
+        "reason": "element or set of labels from the Pauli label set",
+        "row": 33
+      },
+      "70:\\Pp^D": {
+        "reason": "element or set of labels from the Pauli label set",
+        "row": 33
+      },
+      "70:\\Psi^\\infty": {
+        "reason": "infinite time limit of the map listed here",
+        "row": 77
+      },
+      "70:\\Psi^\\infty_a": {
+        "reason": "infinite time limit of the map listed here",
+        "row": 77
+      },
+      "70:\\Sp": {
+        "reason": "the symplectic group listed in this table row",
+        "row": 49
+      },
+      "70:\\Theta_k": {
+        "reason": "basis functions built from the two listed here",
+        "row": 66
+      },
+      "70:\\alpha": {
+        "reason": "element or set of labels from the Pauli label set",
+        "row": 33
+      },
+      "70:\\alpha'": {
+        "reason": "element or set of labels from the Pauli label set",
+        "row": 33
+      },
+      "70:\\beta": {
+        "reason": "element or set of labels from the Pauli label set",
+        "row": 33
+      },
+      "70:\\beta_1": {
+        "reason": "element or set of labels from the Pauli label set",
+        "row": 33
+      },
+      "70:\\beta_2": {
+        "reason": "element or set of labels from the Pauli label set",
+        "row": 33
+      },
+      "70:\\chi'": {
+        "reason": "the second or transformed linear map of this kind",
+        "row": 58
+      },
+      "70:\\eta^d": {
+        "reason": "components or powers of the three averages listed here",
+        "row": 62
+      },
+      "70:\\gamma_N": {
+        "reason": "the same rate with its size dependence written",
+        "row": 59
+      },
+      "70:\\kappa^{-2}": {
+        "reason": "plain order of magnitude inside an error term",
+        "row": 0
+      },
+      "70:\\kappa_N": {
+        "reason": "the same total rate with its size dependence written",
+        "row": 68
+      },
+      "70:\\lambda^2": {
+        "reason": "power of the time factor listed in this row",
+        "row": 70
+      },
+      "70:\\mathbbR": {
+        "reason": "standard notation for operators, distributions and number sets",
+        "row": 0
+      },
+      "70:\\mathbbR^3": {
+        "reason": "standard notation for operators, distributions and number sets",
+        "row": 0
+      },
+      "70:\\mathbf": {
+        "reason": "standard notation for operators, distributions and number sets",
+        "row": 0
+      },
+      "70:\\mathrme": {
+        "reason": "standard notation for operators, distributions and number sets",
+        "row": 0
+      },
+      "70:\\mathrm{Hom}": {
+        "reason": "standard notation for operators, distributions and number sets",
+        "row": 0
+      },
+      "70:\\mathrm{Poisson}": {
+        "reason": "standard notation for operators, distributions and number sets",
+        "row": 0
+      },
+      "70:\\mu^2": {
+        "reason": "derived version of the quantity listed in this row",
+        "row": 63
+      },
+      "70:\\omega_\\chi": {
+        "reason": "pull back of the symplectic form by that map",
+        "row": 78
+      },
+      "70:\\rho_Y": {
+        "reason": "components or powers of the three averages listed here",
+        "row": 62
+      },
+      "70:\\rho_Z": {
+        "reason": "components or powers of the three averages listed here",
+        "row": 62
+      },
+      "70:\\rho_k": {
+        "reason": "components or powers of the three averages listed here",
+        "row": 62
+      },
+      "70:\\tilde": {
+        "reason": "the second or transformed linear map of this kind",
+        "row": 58
+      },
+      "70:\\varphi": {
+        "reason": "the label field listed here, or one component",
+        "row": 75
+      },
+      "70:\\varphi_i": {
+        "reason": "the label field listed here, or one component",
+        "row": 75
+      },
+      "70:\\varphi_j": {
+        "reason": "the label field listed here, or one component",
+        "row": 75
+      },
+      "70:\\zeta^d": {
+        "reason": "components or powers of the three averages listed here",
+        "row": 62
+      },
+      "70:\\zeta^{d-1}": {
+        "reason": "components or powers of the three averages listed here",
+        "row": 62
+      },
+      "70:b": {
+        "reason": "running index or dummy variable bound where it appears",
+        "row": 0
+      },
+      "70:c_1": {
+        "reason": "local quantity defined and used inside one short passage",
+        "row": 0
+      },
+      "70:c_a": {
+        "reason": "element or set of labels from the Pauli label set",
+        "row": 33
+      },
+      "70:e": {
+        "reason": "standard notation for operators, distributions and number sets",
+        "row": 0
+      },
+      "70:e^{-2\\mu}": {
+        "reason": "exponential written out in full from quantities which have their own rows",
+        "row": 0
+      },
+      "70:e^{-3(s-t_1)/5}": {
+        "reason": "exponential written out in full from quantities which have their own rows",
+        "row": 0
+      },
+      "70:e^{-3(t-t_1)/5}": {
+        "reason": "exponential written out in full from quantities which have their own rows",
+        "row": 0
+      },
+      "70:e^{-3\\ell/5}": {
+        "reason": "exponential written out in full from quantities which have their own rows",
+        "row": 0
+      },
+      "70:e^{-3\\tau/5}": {
+        "reason": "exponential written out in full from quantities which have their own rows",
+        "row": 0
+      },
+      "70:e^{-3s/5}": {
+        "reason": "exponential written out in full from quantities which have their own rows",
+        "row": 0
+      },
+      "70:e^{-3s_*/5}": {
+        "reason": "exponential written out in full from quantities which have their own rows",
+        "row": 0
+      },
+      "70:e^{-3s_a/5}": {
+        "reason": "exponential written out in full from quantities which have their own rows",
+        "row": 0
+      },
+      "70:e^{-3t/5}": {
+        "reason": "exponential written out in full from quantities which have their own rows",
+        "row": 0
+      },
+      "70:e^{-3t_1/5}": {
+        "reason": "exponential written out in full from quantities which have their own rows",
+        "row": 0
+      },
+      "70:e^{-\\nuh^2}": {
+        "reason": "exponential written out in full from quantities which have their own rows",
+        "row": 0
+      },
+      "70:e^{-c_1\\Lambdah_u}": {
+        "reason": "exponential written out in full from quantities which have their own rows",
+        "row": 0
+      },
+      "70:e^{3(T-t_1)/5}": {
+        "reason": "exponential written out in full from quantities which have their own rows",
+        "row": 0
+      },
+      "70:e^{3(\\tau-s)/5}": {
+        "reason": "exponential written out in full from quantities which have their own rows",
+        "row": 0
+      },
+      "70:e^{3(\\tau-s_*)/5}": {
+        "reason": "exponential written out in full from quantities which have their own rows",
+        "row": 0
+      },
+      "70:e^{3(\\tau-s_a)/5}": {
+        "reason": "exponential written out in full from quantities which have their own rows",
+        "row": 0
+      },
+      "70:e^{3(s-t_1)/5}": {
+        "reason": "exponential written out in full from quantities which have their own rows",
+        "row": 0
+      },
+      "70:e^{3\\tau/5}": {
+        "reason": "exponential written out in full from quantities which have their own rows",
+        "row": 0
+      },
+      "70:e^{3t_1/5}": {
+        "reason": "exponential written out in full from quantities which have their own rows",
+        "row": 0
+      },
+      "70:e^{6\\tau/5}": {
+        "reason": "exponential written out in full from quantities which have their own rows",
+        "row": 0
+      },
+      "70:e^{6t/5}": {
+        "reason": "exponential written out in full from quantities which have their own rows",
+        "row": 0
+      },
+      "70:e^{6tN/(5(N-1))}": {
+        "reason": "exponential written out in full from quantities which have their own rows",
+        "row": 0
+      },
+      "70:g": {
+        "reason": "local quantity defined and used inside one short passage",
+        "row": 0
+      },
+      "70:g_x": {
+        "reason": "element of the small symplectic group of this row",
+        "row": 48
+      },
+      "70:i": {
+        "reason": "running index or dummy variable bound where it appears",
+        "row": 0
+      },
+      "70:j": {
+        "reason": "running index or dummy variable bound where it appears",
+        "row": 0
+      },
+      "70:k": {
+        "reason": "running index or dummy variable bound where it appears",
+        "row": 0
+      },
+      "70:m": {
+        "reason": "local quantity defined and used inside one short passage",
+        "row": 0
+      },
+      "70:m_L": {
+        "reason": "martingale part of the quantity listed in this row",
+        "row": 28
+      },
+      "70:n_X": {
+        "reason": "the quantity of this row or its power",
+        "row": 32
+      },
+      "70:n_X^{d-1}": {
+        "reason": "the quantity of this row or its power",
+        "row": 32
+      },
+      "70:o": {
+        "reason": "standard notation for operators, distributions and number sets",
+        "row": 0
+      },
+      "70:p^{3/2}": {
+        "reason": "power of the probability listed in this table row",
+        "row": 36
+      },
+      "70:q_0": {
+        "reason": "element or set of labels from the Pauli label set",
+        "row": 33
+      },
+      "70:q_1": {
+        "reason": "element or set of labels from the Pauli label set",
+        "row": 33
+      },
+      "70:q_2": {
+        "reason": "element or set of labels from the Pauli label set",
+        "row": 33
+      },
+      "70:q_\\beta": {
+        "reason": "element or set of labels from the Pauli label set",
+        "row": 33
+      },
+      "70:q_a": {
+        "reason": "element or set of labels from the Pauli label set",
+        "row": 33
+      },
+      "70:q_i": {
+        "reason": "element or set of labels from the Pauli label set",
+        "row": 33
+      },
+      "70:q_j": {
+        "reason": "element or set of labels from the Pauli label set",
+        "row": 33
+      },
+      "70:r^2": {
+        "reason": "local quantity defined and used inside one short passage",
+        "row": 0
+      },
+      "70:r^3": {
+        "reason": "local quantity defined and used inside one short passage",
+        "row": 0
+      },
+      "70:r_{x\\beta_1}": {
+        "reason": "the same rates with other label indices",
+        "row": 42
+      },
+      "70:r_{x\\beta_2}": {
+        "reason": "the same rates with other label indices",
+        "row": 42
+      },
+      "70:target-row-10@nt:f": {
+        "reason": "the link lands in the sentence which introduces this notation",
+        "row": 10
+      },
+      "70:target-row-26@nt:M": {
+        "reason": "the link lands in the sentence which introduces this notation",
+        "row": 26
+      },
+      "70:target-row-27@nt:MY": {
+        "reason": "the link lands in the sentence which introduces this notation",
+        "row": 27
+      },
+      "70:target-row-31@nt:Zz": {
+        "reason": "the link lands in the sentence which introduces this notation",
+        "row": 31
+      },
+      "70:target-row-33@nt:P": {
+        "reason": "the link lands in the sentence which introduces this notation",
+        "row": 33
+      },
+      "70:target-row-45@nt:sstar": {
+        "reason": "the link lands in the sentence which introduces this notation",
+        "row": 45
+      },
+      "70:target-row-48@nt:sptwo": {
+        "reason": "the link lands in the sentence which introduces this notation",
+        "row": 48
+      },
+      "70:target-row-49@nt:Sp": {
+        "reason": "the link lands in the sentence which introduces this notation",
+        "row": 49
+      },
+      "70:target-row-4@nt:b": {
+        "reason": "the link lands in the sentence which introduces this notation",
+        "row": 4
+      },
+      "70:target-row-50@nt:T": {
+        "reason": "the link lands in the sentence which introduces this notation",
+        "row": 50
+      },
+      "70:target-row-5@nt:B": {
+        "reason": "the link lands in the sentence which introduces this notation",
+        "row": 5
+      },
+      "70:target-row-62@nt:rho": {
+        "reason": "the link lands in the sentence which introduces this notation",
+        "row": 62
+      },
+      "70:target-row-69@nt:f": {
+        "reason": "the link lands in the sentence which introduces this notation",
+        "row": 69
+      },
+      "70:target-row-77@nt:Psi": {
+        "reason": "the link lands in the sentence which introduces this notation",
+        "row": 77
+      },
+      "70:target-row-7@nt:c": {
+        "reason": "the link lands in the sentence which introduces this notation",
+        "row": 7
+      },
+      "70:target-row-8@nt:D": {
+        "reason": "the link lands in the sentence which introduces this notation",
+        "row": 8
+      },
+      "70:u_i": {
+        "reason": "components of the linear functional listed in this row",
+        "row": 52
+      },
+      "70:u_x": {
+        "reason": "components of the linear functional listed in this row",
+        "row": 52
+      },
+      "70:v": {
+        "reason": "running index or dummy variable bound where it appears",
+        "row": 0
+      },
+      "70:v'": {
+        "reason": "running index or dummy variable bound where it appears",
+        "row": 0
+      },
+      "70:v_1": {
+        "reason": "running index or dummy variable bound where it appears",
+        "row": 0
+      },
+      "70:v_2": {
+        "reason": "running index or dummy variable bound where it appears",
+        "row": 0
+      },
+      "70:v_x": {
+        "reason": "components of the linear functional listed in this row",
+        "row": 52
+      },
+      "70:w": {
+        "reason": "running index or dummy variable bound where it appears",
+        "row": 0
+      },
+      "70:w_\\alpha": {
+        "reason": "components of the parameters listed in this row",
+        "row": 4
+      },
+      "70:x": {
+        "reason": "running index or dummy variable bound where it appears",
+        "row": 0
+      },
+      "70:x^{K_k(s)}": {
+        "reason": "the immigration counts of this row and their generating function",
+        "row": 23
+      },
+      "70:x_1": {
+        "reason": "running index or dummy variable bound where it appears",
+        "row": 0
+      },
+      "70:x_d": {
+        "reason": "running index or dummy variable bound where it appears",
+        "row": 0
+      },
+      "70:y_q": {
+        "reason": "components of the deterministic solution listed here",
+        "row": 56
+      }
+    },
+    "source": "7990d13d44ddaf93399a7b3ee712963e6c88e76a884755051508d313914a352e"
+  },
+  "source": "7990d13d44ddaf93399a7b3ee712963e6c88e76a884755051508d313914a352e",
+  "version": "1.0"
+}
