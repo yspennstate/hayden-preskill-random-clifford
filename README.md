@@ -8,4 +8,4 @@ A qubit entangled with a reference is one of N qubits which evolve by random two
 
 Paper: [hayden-preskill-random-clifford.pdf](hayden-preskill-random-clifford.pdf)
 
-DOI: [10.5281/zenodo.25609891](https://doi.org/10.5281/zenodo.25609891)
+DOI: [10.5281/zenodo.25630461](https://doi.org/10.5281/zenodo.25630461)
